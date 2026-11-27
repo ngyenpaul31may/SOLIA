@@ -62,13 +62,13 @@ export function GrazaWordmarkSvg(props: IllustrationProps) {
 }
 
 /**
- * Hand-drawn olive on a leafy twig tapped with a little brass-style faucet/spigot
- * dripping fresh olive oil with playful "*DRIP*" notes.
+ * Hand-drawn bold olive-ink silhouette of an olive on a two-leaf stem tapped with
+ * a cream-filled faucet spigot and playful typewriter "*DRIP*" annotations.
  */
-export function OliveTapIllustration({ className = 'w-40 h-auto', ...props }: IllustrationProps) {
+export function OliveTapIllustration({ className = 'w-52 h-auto', ...props }: IllustrationProps) {
   return (
     <svg
-      viewBox="0 0 220 220"
+      viewBox="0 0 280 215"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
@@ -76,95 +76,92 @@ export function OliveTapIllustration({ className = 'w-40 h-auto', ...props }: Il
       className={className}
       {...props}
     >
-      {/* Branch */}
+      {/* Left broad filled leaf */}
       <path
-        d="M28 52C58 44 86 48 118 64"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      {/* Leaves */}
-      <path
-        d="M60 47C45 24 68 12 86 27C94 34 86 46 60 47Z"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M96 54C104 28 134 24 140 44C144 56 122 60 96 54Z"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <path d="M74 28L66 44" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M126 39L105 51" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-
-      {/* Stem holding olive */}
-      <path d="M84 54L82 72" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-
-      {/* Plump olive body */}
-      <ellipse
-        cx="80"
-        cy="118"
-        rx="38"
-        ry="49"
-        transform="rotate(-10 80 118)"
-        stroke="currentColor"
-        strokeWidth="2.6"
-      />
-      {/* Highlight curve on olive */}
-      <path
-        d="M58 96C53 110 54 128 62 140"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-
-      {/* Little tap / spigot tapped into the right side of the olive */}
-      <path
-        d="M116 112H150C158 112 162 117 162 125V136H150V125H116"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinejoin="round"
-      />
-      {/* Tap valve stem & T-handle */}
-      <path d="M138 112V97" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M126 97H150" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-      <circle cx="126" cy="97" r="2.5" fill="currentColor" />
-      <circle cx="150" cy="97" r="2.5" fill="currentColor" />
-
-      {/* Dripping oil drops */}
-      <path
-        d="M156 144C156 144 148 156 148 162C148 166.5 151.6 170 156 170C160.4 170 164 166.5 164 162C164 156 156 144 156 144Z"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M156 180C156 180 151 188 151 192C151 194.8 153.2 197 156 197C158.8 197 161 194.8 161 192C161 188 156 180 156 180Z"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-
-      {/* Hand-lettered *DRIP* annotations */}
-      <text
-        x="170"
-        y="165"
+        d="M106 54C78 52 50 70 42 103C40 112 42 119 46 124C70 116 93 95 107 64L106 54Z"
         fill="currentColor"
-        fontSize="12"
+      />
+      {/* Right broad filled leaf */}
+      <path
+        d="M108 50C127 38 159 42 174 62C178 68 178 74 176 78C153 79 130 74 114 60L108 50Z"
+        fill="currentColor"
+      />
+
+      {/* Plump solid filled olive body */}
+      <path
+        d="M118 82C89 83 78 114 82 145C86 175 102 188 122 186C145 184 162 161 160 129C158 99 142 81 118 82Z"
+        fill="currentColor"
+      />
+
+      {/* Curved cream stem with bold Olive Ink outlines arching into top of olive */}
+      <path
+        d="M90 42C105 52 116 68 119 88"
+        stroke="currentColor"
+        strokeWidth="11"
+        strokeLinecap="round"
+      />
+      <path
+        d="M90 42C105 52 116 68 119 88"
+        stroke="#fff4ec"
+        strokeWidth="4.6"
+        strokeLinecap="round"
+      />
+
+      {/* Bold cream specular highlight arc along left cheek of the olive */}
+      <path
+        d="M101 103C90 122 89 146 99 166C102 171 106 174 110 176"
+        stroke="#fff4ec"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+
+      {/* Little tap / spigot jutting right out of the olive body */}
+      {/* Valve stem & lever handle */}
+      <path d="M168 130V119" stroke="currentColor" strokeWidth="5.2" strokeLinecap="round" />
+      <path
+        d="M164 115C173 113 187 111 195 113C199 114 199 119 194 120C186 122 174 122 164 120C161 119 161 116 164 115Z"
+        fill="#fff4ec"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+
+      {/* Cream faucet body emerging organically from inside the olive */}
+      <path
+        d="M124 139C137 135 153 132 169 130C177 129 182 134 182 144V154C177 157 170 157 165 154V146C165 143 162 142 157 143C146 145 135 147 125 147C121 146 120 141 124 139Z"
+        fill="#fff4ec"
+      />
+      {/* Crisp Olive Ink outline on the exterior section of the faucet */}
+      <path
+        d="M153 132L169 130C177 129 182 134 182 144V154C177 157 170 157 165 154V146C165 143 162 142 157 143L153 144"
+        stroke="currentColor"
+        strokeWidth="4.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Playful typewriter *DRIP* annotations */}
+      <text
+        x="172"
+        y="96"
+        fill="currentColor"
+        fillOpacity="0.45"
+        fontSize="14"
         fontFamily="var(--font-typewriter-mono, monospace)"
-        letterSpacing="0.06em"
+        letterSpacing="0.08em"
+        transform="rotate(-4 172 96)"
       >
         *DRIP*
       </text>
       <text
-        x="105"
-        y="198"
+        x="204"
+        y="134"
         fill="currentColor"
-        fontSize="11"
+        fillOpacity="0.72"
+        fontSize="14"
         fontFamily="var(--font-typewriter-mono, monospace)"
-        letterSpacing="0.06em"
+        letterSpacing="0.08em"
+        transform="rotate(11 204 134)"
       >
         *DRIP*
       </text>
@@ -173,9 +170,9 @@ export function OliveTapIllustration({ className = 'w-40 h-auto', ...props }: Il
 }
 
 /**
- * Organic olive oil teardrop shape for the scroll-linked center drop.
+ * Bold Olive Ink organic oil teardrop matching the scroll-linked center drop in the demo.
  */
-export function OliveDropSvg({ className = 'w-10 h-auto', ...props }: IllustrationProps) {
+export function OliveDropSvg({ className = 'w-7 h-auto', ...props }: IllustrationProps) {
   return (
     <svg
       viewBox="0 0 64 88"
@@ -187,16 +184,13 @@ export function OliveDropSvg({ className = 'w-10 h-auto', ...props }: Illustrati
       {...props}
     >
       <path
-        d="M32 4C32 4 6 41 6 58C6 72.36 17.64 84 32 84C46.36 84 58 72.36 58 58C58 41 32 4 32 4Z"
-        fill="#d1e030"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinejoin="round"
+        d="M32 6C32 6 10 39 10 56C10 70.5 19.8 82 32 82C44.2 82 54 70.5 54 56C54 39 32 6 32 6Z"
+        fill="currentColor"
       />
       <path
-        d="M21 53C19.5 60 22 68 28 72"
-        stroke="currentColor"
-        strokeWidth="2.2"
+        d="M22 47C19 55 20.5 64 26.5 70"
+        stroke="#fff4ec"
+        strokeWidth="4.2"
         strokeLinecap="round"
       />
     </svg>
