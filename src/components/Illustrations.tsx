@@ -198,110 +198,135 @@ export function OliveDropSvg({ className = 'w-7 h-auto', ...props }: Illustratio
 }
 
 /**
- * Playful hand-drawn harvester in a wide sunhat carrying a woven basket full of olives.
+ * Bold hand-inked side-profile olive harvester in a tilted sunhat and solid Olive Ink
+ * wide-leg overalls cradling a cream bowl overflowing with freshly picked olives.
  */
-export function HarvesterIllustration({ className = 'w-44 h-auto', ...props }: IllustrationProps) {
+export function HarvesterIllustration({ className = 'w-52 h-auto', ...props }: IllustrationProps) {
   return (
     <svg
-      viewBox="0 0 220 230"
+      viewBox="0 0 240 240"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Hand-drawn olive harvester carrying a basket of olives"
+      aria-label="Hand-drawn olive harvester carrying a bowl of olives"
       className={className}
       {...props}
     >
-      {/* Wide sunhat brim */}
+      {/* Tilted sunhat crown */}
       <path
-        d="M42 60C68 50 132 48 164 58C144 68 72 69 42 60Z"
+        d="M52 44C47 31 59 18 74 22C82 24 87 29 90 34"
+        fill="#fff4ec"
         stroke="currentColor"
-        strokeWidth="2.4"
+        strokeWidth="3.8"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Sunhat crown */}
+      {/* Tilted wide sunhat brim */}
       <path
-        d="M74 53C77 32 90 22 104 22C118 22 130 32 134 52"
+        d="M36 66C32 56 54 35 84 24C108 15 124 16 126 23C128 31 106 47 78 59C54 69 40 73 36 66Z"
+        fill="#fff4ec"
         stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      {/* Hat ribbon */}
-      <path d="M75 46C95 43 114 43 132 46" stroke="currentColor" strokeWidth="1.8" />
-
-      {/* Smiling head */}
-      <path
-        d="M84 64C84 82 93 93 105 93C117 93 126 82 126 64"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <circle cx="97" cy="74" r="2" fill="currentColor" />
-      <circle cx="113" cy="74" r="2" fill="currentColor" />
-      <path
-        d="M99 82C103 86 108 86 112 82"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-
-      {/* Torso / tunic */}
-      <path
-        d="M94 94L78 158H134L118 94"
-        stroke="currentColor"
-        strokeWidth="2.4"
+        strokeWidth="3.8"
         strokeLinejoin="round"
       />
-      {/* Arms holding basket */}
-      <path
-        d="M86 108C70 120 72 136 92 138"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M124 108C144 116 154 126 146 138"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
 
-      {/* Basket overflowing with olives */}
+      {/* Side-profile head, bobbed hair & cheerful face looking right */}
       <path
-        d="M96 134H178L168 176C166 182 160 186 152 186H122C114 186 108 182 106 176L96 134Z"
+        d="M68 58C64 68 62 79 53 84C64 87 74 84 80 76"
+        fill="#fff4ec"
         stroke="currentColor"
-        strokeWidth="2.4"
+        strokeWidth="3.6"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Woven basket criss-cross */}
-      <path d="M104 150H170" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M108 166H166" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M124 134L128 186" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M150 134L146 186" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M78 44C92 40 105 46 107 58C113 61 114 67 108 70C106 79 97 85 84 84C77 83 74 79 74 74"
+        fill="#fff4ec"
+        stroke="currentColor"
+        strokeWidth="3.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Hair swoop & ear/eye detail */}
+      <path
+        d="M84 46C89 54 88 64 80 72"
+        stroke="currentColor"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+      <circle cx="98" cy="57" r="3" fill="currentColor" />
+      <path
+        d="M95 72C99 74 103 73 105 70"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
 
-      {/* Pile of olives in basket */}
-      <ellipse cx="116" cy="127" rx="9" ry="7" stroke="currentColor" strokeWidth="2.1" />
-      <ellipse cx="136" cy="124" rx="10" ry="8" stroke="currentColor" strokeWidth="2.1" />
-      <ellipse cx="157" cy="127" rx="9" ry="7" stroke="currentColor" strokeWidth="2.1" />
-      <ellipse cx="127" cy="117" rx="8" ry="6" stroke="currentColor" strokeWidth="2.1" />
-      <ellipse cx="147" cy="117" rx="8" ry="6" stroke="currentColor" strokeWidth="2.1" />
+      {/* Solid Olive Ink mound of freshly picked olives overflowing the bowl */}
+      <path
+        d="M124 106C124 96 134 90 144 92C149 85 162 84 170 89C178 84 191 86 196 93C206 93 215 100 215 108H124V106Z"
+        fill="currentColor"
+      />
 
-      {/* Walking legs */}
-      <path d="M94 158L82 212" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M118 158L130 212" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-      {/* Little boots */}
-      <path d="M74 212H88" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-      <path d="M126 212H140" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      {/* Cream rounded bowl held out to the right */}
+      <path
+        d="M118 107H220C216 140 198 158 170 158C144 158 124 140 118 107Z"
+        fill="#fff4ec"
+        stroke="currentColor"
+        strokeWidth="3.8"
+        strokeLinejoin="round"
+      />
+
+      {/* Solid Olive Ink wide-leg overalls / jumpsuit striding right */}
+      <path
+        d="M74 87L95 86C106 95 116 105 123 118L136 146C152 162 166 184 179 208H132L116 164L103 208H54C66 180 76 154 82 132C74 118 68 102 74 87Z"
+        fill="currentColor"
+      />
+
+      {/* Cream-filled shoulder strap highlight + bent arm & hand gripping the bowl */}
+      <path
+        d="M79 90C71 95 69 107 79 121C90 135 106 138 124 134L142 130C147 132 156 132 163 128C168 125 167 119 161 118L152 117C157 114 156 109 150 110L135 113L122 114C110 114 102 106 94 94C90 88 84 87 79 90Z"
+        fill="#fff4ec"
+        stroke="currentColor"
+        strokeWidth="3.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Subtle finger grooves on hand */}
+      <path d="M150 122H161" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M149 127H159" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+
+      {/* Back heeled boot */}
+      <path
+        d="M68 208V229H82V222H89L93 229H116C112 221 103 217 97 214L95 208H68Z"
+        fill="#fff4ec"
+        stroke="currentColor"
+        strokeWidth="3.8"
+        strokeLinejoin="round"
+      />
+      {/* Front heeled boot */}
+      <path
+        d="M144 208V229H158V222H165L169 229H193C188 221 180 217 173 214L171 208H144Z"
+        fill="#fff4ec"
+        stroke="currentColor"
+        strokeWidth="3.8"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
 /**
- * Two smiling cartoon olives hanging together on a leafy branch.
+ * Two expressive cartoon olives with big googly eyes and happy smiles hanging from
+ * a bold hand-inked leafy branch.
  */
-export function HappyOlivesIllustration({ className = 'w-40 h-auto', ...props }: IllustrationProps) {
+export function HappyOlivesIllustration({
+  className = 'w-52 h-auto',
+  ...props
+}: IllustrationProps) {
   return (
     <svg
-      viewBox="0 0 220 180"
+      viewBox="0 0 240 210"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
@@ -309,78 +334,100 @@ export function HappyOlivesIllustration({ className = 'w-40 h-auto', ...props }:
       className={className}
       {...props}
     >
-      {/* Branch */}
+      {/* Bold hand-inked sweeping main branch + upward right twig */}
       <path
-        d="M20 48C68 32 140 30 198 54"
+        d="M214 54C178 60 144 74 114 114"
         stroke="currentColor"
-        strokeWidth="2.6"
+        strokeWidth="5"
         strokeLinecap="round"
       />
-      {/* Leaves */}
       <path
-        d="M54 38C46 14 74 8 86 24C92 32 76 42 54 38Z"
+        d="M174 63C184 52 189 41 188 28"
         stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M118 35C124 10 156 12 156 32C156 44 136 44 118 35Z"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M168 44C184 26 206 36 198 52C192 62 176 54 168 44Z"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-
-      {/* Stems */}
-      <path d="M76 38L72 64" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M142 38L146 66" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-
-      {/* Left smiling olive */}
-      <ellipse
-        cx="72"
-        cy="112"
-        rx="34"
-        ry="45"
-        transform="rotate(-8 72 112)"
-        stroke="currentColor"
-        strokeWidth="2.6"
-      />
-      <circle cx="62" cy="102" r="2.6" fill="currentColor" />
-      <circle cx="80" cy="100" r="2.6" fill="currentColor" />
-      <path
-        d="M61 115C66 125 78 125 83 114"
-        stroke="currentColor"
-        strokeWidth="2.4"
+        strokeWidth="4.6"
         strokeLinecap="round"
       />
 
-      {/* Right smiling olive */}
+      {/* Upper-left pointed leaf with center vein */}
+      <path
+        d="M158 72C136 44 102 32 76 26C92 48 118 68 158 72Z"
+        fill="#fff4ec"
+        stroke="currentColor"
+        strokeWidth="4.2"
+        strokeLinejoin="round"
+      />
+      <path d="M90 34C112 46 134 58 152 69" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+
+      {/* Lower-left pointed leaf with center vein */}
+      <path
+        d="M132 90C112 72 82 72 60 76C78 92 104 100 132 90Z"
+        fill="#fff4ec"
+        stroke="currentColor"
+        strokeWidth="4.2"
+        strokeLinejoin="round"
+      />
+      <path d="M72 80C90 84 110 86 126 89" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+
+      {/* Stem to right olive */}
+      <path
+        d="M148 77C155 86 160 95 162 104"
+        stroke="currentColor"
+        strokeWidth="4.6"
+        strokeLinecap="round"
+      />
+
+      {/* Left plump cartoon olive */}
       <ellipse
-        cx="148"
-        cy="114"
-        rx="32"
+        cx="108"
+        cy="152"
+        rx="29"
+        ry="38"
+        transform="rotate(4 108 152)"
+        fill="#fff4ec"
+        stroke="currentColor"
+        strokeWidth="4.8"
+      />
+      {/* Top stem dimple on left olive */}
+      <path d="M101 124C107 121 114 121 119 125" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
+      {/* Big expressive googly eyes on left olive */}
+      <circle cx="99" cy="148" r="7.5" fill="#fff4ec" stroke="currentColor" strokeWidth="3.6" />
+      <circle cx="100.5" cy="146.5" r="3" fill="currentColor" />
+      <circle cx="118" cy="148" r="7.5" fill="#fff4ec" stroke="currentColor" strokeWidth="3.6" />
+      <circle cx="119.5" cy="146.5" r="3" fill="currentColor" />
+      {/* Sweet curved smile on left olive */}
+      <path
+        d="M97 162C102 171 114 171 120 162"
+        stroke="currentColor"
+        strokeWidth="3.8"
+        strokeLinecap="round"
+      />
+
+      {/* Right slightly larger cartoon olive */}
+      <ellipse
+        cx="172"
+        cy="142"
+        rx="33"
         ry="43"
-        transform="rotate(9 148 114)"
+        transform="rotate(-8 172 142)"
+        fill="#fff4ec"
         stroke="currentColor"
-        strokeWidth="2.6"
+        strokeWidth="4.8"
       />
-      <circle cx="139" cy="104" r="2.6" fill="currentColor" />
-      <circle cx="157" cy="106" r="2.6" fill="currentColor" />
+      {/* Top stem dimple on right olive */}
+      <path d="M156 109C162 106 169 106 174 110" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
+      {/* Big expressive googly eyes looking slightly left-up */}
+      <ellipse cx="157" cy="136" rx="7.5" ry="9.5" fill="#fff4ec" stroke="currentColor" strokeWidth="3.6" />
+      <circle cx="155.5" cy="137.5" r="3.2" fill="currentColor" />
+      <ellipse cx="177" cy="133" rx="8.5" ry="10.5" fill="#fff4ec" stroke="currentColor" strokeWidth="3.6" />
+      <circle cx="174.5" cy="134.5" r="3.4" fill="currentColor" />
+      {/* Wide happy smile + tiny cheek dimple */}
       <path
-        d="M138 118C144 127 154 127 159 119"
+        d="M161 153C167 160 177 159 182 152"
         stroke="currentColor"
-        strokeWidth="2.4"
+        strokeWidth="3.8"
         strokeLinecap="round"
       />
-
-      {/* Little sparkle dashes */}
-      <path d="M28 96L34 99" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <path d="M188 94L195 90" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M185 153L188 156" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
