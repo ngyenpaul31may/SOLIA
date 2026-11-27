@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CartDrawer from './components/CartDrawer';
 import Footer from './components/Footer';
 import FreshDropStory from './components/FreshDropStory';
@@ -24,6 +24,51 @@ export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [activeRecipe, setActiveRecipe] = useState<CookingVerb | null>(null);
+
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (targets.length === 0) return;
+
+    // Reveal elements already inside or above the viewport before enabling transitions
+    for (const el of targets) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+        el.dataset.reveal = 'visible';
+      }
+    }
+
+    document.documentElement.classList.add('reveal-ready');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.reveal = 'visible';
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+    );
+
+    for (const el of targets) {
+      if (el.dataset.reveal !== 'visible') {
+        observer.observe(el);
+      }
+    }
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove('reveal-ready');
+    };
+  }, []);
 
   const { itemCount } = getCartTotals(cartItems);
 

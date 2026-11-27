@@ -11,6 +11,7 @@ import {
   HERO_SLIDES,
   PROMO_SLIDES,
 } from '../src/data/grazaData.ts';
+import { TRANSLATIONS } from '../src/i18n/translations.ts';
 import {
   FREE_SHIPPING_THRESHOLD,
   addCartItem,
@@ -41,7 +42,6 @@ test('cart.ts add, increment, decrement, remove, clamp, and free-shipping math',
   const drizzle = CATALOG_BY_ID.drizzle; // $25
   const sizzle = CATALOG_BY_ID.sizzle; // $16
 
-  // Empty cart totals
   assert.deepEqual(getCartTotals([]), {
     itemCount: 0,
     subtotal: 0,
@@ -50,25 +50,21 @@ test('cart.ts add, increment, decrement, remove, clamp, and free-shipping math',
     qualifiesForFreeShipping: false,
   });
 
-  // Add new item + immutability
   const initial = [];
   let cart = addCartItem(initial, drizzle, 1);
   assert.equal(initial.length, 0);
   assert.equal(cart.length, 1);
   assert.equal(cart[0].quantity, 1);
 
-  // Ignore invalid quantities (0, negative, NaN, Infinity)
   assert.equal(addCartItem(cart, drizzle, 0), cart);
   assert.equal(addCartItem(cart, drizzle, -3), cart);
   assert.equal(addCartItem(cart, drizzle, Number.NaN), cart);
   assert.equal(addCartItem(cart, drizzle, Number.POSITIVE_INFINITY), cart);
 
-  // Increment existing item & floor decimal input
   cart = addCartItem(cart, drizzle, 1.9);
   assert.equal(cart.length, 1);
   assert.equal(cart[0].quantity, 2);
 
-  // Exact $50 free-shipping threshold (2 x $25 = $50)
   assert.deepEqual(getCartTotals(cart), {
     itemCount: 2,
     subtotal: 50,
@@ -77,7 +73,6 @@ test('cart.ts add, increment, decrement, remove, clamp, and free-shipping math',
     qualifiesForFreeShipping: true,
   });
 
-  // Over threshold clamps progress to 100 and remaining to 0
   cart = addCartItem(cart, sizzle, 2); // +$32 => $82
   const overTotals = getCartTotals(cart);
   assert.equal(overTotals.itemCount, 4);
@@ -86,7 +81,6 @@ test('cart.ts add, increment, decrement, remove, clamp, and free-shipping math',
   assert.equal(overTotals.freeShippingProgress, 100);
   assert.equal(overTotals.qualifiesForFreeShipping, true);
 
-  // Decrement below threshold
   cart = updateCartQuantity(cart, 'drizzle', 1); // $25 + $32 = $57
   assert.equal(getCartTotals(cart).subtotal, 57);
   cart = updateCartQuantity(cart, 'sizzle', 1); // $25 + $16 = $41
@@ -98,7 +92,6 @@ test('cart.ts add, increment, decrement, remove, clamp, and free-shipping math',
     qualifiesForFreeShipping: false,
   });
 
-  // Updating quantity to <= 0 or NaN removes the line item
   cart = updateCartQuantity(cart, 'sizzle', 0);
   assert.equal(cart.length, 1);
   assert.equal(cart[0].product.id, 'drizzle');
@@ -106,7 +99,6 @@ test('cart.ts add, increment, decrement, remove, clamp, and free-shipping math',
   cart = updateCartQuantity(cart, 'drizzle', Number.NaN);
   assert.equal(cart.length, 0);
 
-  // Explicit removeCartItem
   cart = addCartItem(addCartItem([], drizzle, 1), sizzle, 1);
   cart = removeCartItem(cart, 'drizzle');
   assert.equal(cart.length, 1);
@@ -151,34 +143,73 @@ test('grazaData.ts catalog, slides, and cooking verb referential integrity', () 
   }
 });
 
-test('all media references (./images/* and ./videos/*) in src/ exist in public/ with non-zero size', () => {
-  const srcFiles = walkFiles(SRC_DIR);
+test('i18n en and vi translation tables have identical keys, non-empty values, matching placeholders, and SOLIA branding', () => {
+  const enKeys = Object.keys(TRANSLATIONS.en).sort();
+  const viKeys = Object.keys(TRANSLATIONS.vi).sort();
+
+  assert.ok(enKeys.length > 0, 'Expected non-empty EN translations');
+  assert.deepEqual(viKeys, enKeys, 'EN and VI translation key sets must match identically');
+
+  const extractPlaceholders = (str) =>
+    [...str.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+
+  for (const key of enKeys) {
+    const enVal = TRANSLATIONS.en[key];
+    const viVal = TRANSLATIONS.vi[key];
+
+    assert.equal(typeof enVal, 'string', `EN "${key}" must be a string`);
+    assert.equal(typeof viVal, 'string', `VI "${key}" must be a string`);
+    assert.ok(enVal.trim().length > 0, `EN "${key}" must be non-empty`);
+    assert.ok(viVal.trim().length > 0, `VI "${key}" must be non-empty`);
+    assert.deepEqual(
+      extractPlaceholders(viVal),
+      extractPlaceholders(enVal),
+      `Placeholder mismatch between EN and VI for key "${key}"`
+    );
+    assert.equal(/\bgraza\b/i.test(enVal), false, `User-facing GRAZA found in EN "${key}"`);
+    assert.equal(/\bgraza\b/i.test(viVal), false, `User-facing GRAZA found in VI "${key}"`);
+  }
+});
+
+test('all media assets exist in public/ and use relative ./ paths (GitHub Pages compatible)', () => {
+  for (const requiredAsset of [
+    'DESIGN.md',
+    'public/favicon.svg',
+    'public/videos/hero-cooking.mp4',
+  ]) {
+    const fullPath = path.join(ROOT, requiredAsset);
+    assert.ok(fs.existsSync(fullPath), `Required file missing: ${requiredAsset}`);
+    assert.ok(fs.statSync(fullPath).size > 0, `Required file empty: ${requiredAsset}`);
+  }
+
+  const filesToCheck = [...walkFiles(SRC_DIR), path.join(ROOT, 'index.html')];
   const referencedMedia = new Set();
 
-  for (const file of srcFiles) {
+  for (const file of filesToCheck) {
+    const rel = path.relative(ROOT, file);
     const content = fs.readFileSync(file, 'utf8');
-    for (const match of content.matchAll(/['"`](\.?\/(?:images|videos)\/[^'"`\s]+)['"`]/g)) {
+
+    // Disallow root-relative /images/, /videos/, or /favicon.svg paths
+    assert.equal(
+      /['"`]\/(?:images|videos)\/|['"`]\/favicon\.svg/.test(content),
+      false,
+      `Root-relative public asset path found in ${rel} (must use ./images/, ./videos/, or ./favicon.svg)`
+    );
+
+    for (const match of content.matchAll(/['"`](\.\/(?:images|videos)\/[^'"`\s]+)['"`]/g)) {
       referencedMedia.add(match[1]);
     }
   }
 
-  assert.ok(referencedMedia.size > 0, 'Expected at least one image or video reference in src/');
+  assert.ok(referencedMedia.size > 0, 'Expected at least one ./images/* or ./videos/* reference');
   for (const mediaPath of referencedMedia) {
-    const diskPath = path.join(PUBLIC_DIR, mediaPath.replace(/^\.?\//, ''));
+    const diskPath = path.join(PUBLIC_DIR, mediaPath.replace(/^\.\//, ''));
     assert.ok(fs.existsSync(diskPath), `Missing media asset on disk: ${mediaPath}`);
-    const stat = fs.statSync(diskPath);
-    assert.ok(stat.size > 0, `Media asset is empty (0 bytes): ${mediaPath}`);
+    assert.ok(fs.statSync(diskPath).size > 0, `Media asset is empty (0 bytes): ${mediaPath}`);
   }
 });
 
-test('DESIGN.md guardrails: palette tokens only, zero pure black/gray/shadows, intact assets, valid anchors', () => {
-  // Required reference & hero media files intact
-  for (const requiredFile of ['DESIGN.md', 'public/videos/hero-cooking.mp4']) {
-    const fullPath = path.join(ROOT, requiredFile);
-    assert.ok(fs.existsSync(fullPath), `Required file missing: ${requiredFile}`);
-    assert.ok(fs.statSync(fullPath).size > 0, `Required file empty: ${requiredFile}`);
-  }
-
+test('DESIGN.md guardrails, HeroSection 100svh plate, and anchor integrity', () => {
   const allowedHexes = new Set([
     '#3c422e',
     '#fff4ec',
@@ -190,7 +221,11 @@ test('DESIGN.md guardrails: palette tokens only, zero pure black/gray/shadows, i
   const forbiddenPattern =
     /#000(?:000)?\b|\b(?:text|bg|border)-black\b|\b(?:gray|slate|zinc|neutral|stone)-\d|\b(?:shadow-|drop-shadow)|#(?:666|999|ccc)\b|rgba\(\s*0\s*,\s*0\s*,\s*0/i;
 
-  const filesToAudit = [...walkFiles(SRC_DIR), path.join(ROOT, 'index.html')];
+  const filesToAudit = [
+    ...walkFiles(SRC_DIR),
+    path.join(ROOT, 'index.html'),
+    path.join(PUBLIC_DIR, 'favicon.svg'),
+  ];
   const definedIds = new Set();
   const referencedAnchors = [];
 
@@ -204,7 +239,6 @@ test('DESIGN.md guardrails: palette tokens only, zero pure black/gray/shadows, i
       `Forbidden color or shadow token found in ${rel}`
     );
 
-    // Strip box-shadow: none !important; check for any other box-shadow usage
     const withoutShadowReset = content.replace(/box-shadow:\s*none\s*!important\s*;/gi, '');
     assert.equal(
       /box-shadow\s*:/i.test(withoutShadowReset),
@@ -212,13 +246,11 @@ test('DESIGN.md guardrails: palette tokens only, zero pure black/gray/shadows, i
       `Disallowed box-shadow declaration in ${rel}`
     );
 
-    // Check every hex color in src/ and index.html
     for (const match of content.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
       const hex = match[0].toLowerCase();
       assert.ok(allowedHexes.has(hex), `Non-DESIGN.md hex color "${hex}" found in ${rel}`);
     }
 
-    // Collect HTML/JSX id="..." and href="#..." anchors
     for (const match of content.matchAll(/\bid="([^"]+)"/g)) {
       definedIds.add(match[1]);
     }
@@ -226,6 +258,14 @@ test('DESIGN.md guardrails: palette tokens only, zero pure black/gray/shadows, i
       referencedAnchors.push({ file: rel, anchor: match[1] });
     }
   }
+
+  // Verify HeroSection preserves exact 100svh video plate
+  const heroSource = fs.readFileSync(path.join(SRC_DIR, 'components', 'HeroSection.tsx'), 'utf8');
+  assert.ok(heroSource.includes('h-[100svh]'), 'HeroSection.tsx must keep h-[100svh] video plate');
+
+  // Verify index.html has no GRAZA brand mentions
+  const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.equal(/\bgraza\b/i.test(indexHtml), false, 'index.html must not contain GRAZA branding');
 
   assert.ok(referencedAnchors.length > 0, 'Expected internal anchor links to verify');
   for (const { file, anchor } of referencedAnchors) {

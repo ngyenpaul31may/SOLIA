@@ -6,7 +6,8 @@ import {
   type CookingVerb,
   type Product,
 } from '../data/grazaData';
-import { GrazaWordmarkSvg } from './Illustrations';
+import { useI18n } from '../i18n/i18n';
+import { SoliaWordmarkSvg } from './Illustrations';
 
 interface NavbarProps {
   cartCount: number;
@@ -16,10 +17,10 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Shop', href: '#shop' },
-  { label: 'Get Refills', href: '#promo' },
-  { label: 'About', href: '#about' },
-  { label: 'Glog', href: '#glog' },
+  { key: 'nav.shop', href: '#shop' },
+  { key: 'nav.refills', href: '#promo' },
+  { key: 'nav.about', href: '#about' },
+  { key: 'nav.glog', href: '#glog' },
 ];
 
 export default function Navbar({
@@ -28,6 +29,7 @@ export default function Navbar({
   onAddToCart,
   onSelectRecipe,
 }: NavbarProps) {
+  const { lang, toggleLang, t } = useI18n();
   const [isScrolled, setIsScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -55,24 +57,40 @@ export default function Navbar({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const getProductName = (product: Product) =>
+    product.id === 'chips' ? t('shop.chips.name') : product.name;
+
+  const getProductSubtitle = (product: Product) => t(`shop.${product.id}.subtitle`);
+
   const query = searchQuery.trim().toLowerCase();
   const matchingProducts = query
-    ? ALL_PRODUCTS.filter(
-        (p) =>
-          p.name.toLowerCase().includes(query) ||
-          p.subtitle.toLowerCase().includes(query) ||
-          p.tag.toLowerCase().includes(query) ||
-          p.tagline.toLowerCase().includes(query)
-      )
+    ? ALL_PRODUCTS.filter((p) => {
+        const name = getProductName(p).toLowerCase();
+        const subtitle = getProductSubtitle(p).toLowerCase();
+        const tag = t(`shop.${p.id}.tag`).toLowerCase();
+        const tagline = t(`shop.${p.id}.tagline`).toLowerCase();
+        return (
+          name.includes(query) ||
+          subtitle.includes(query) ||
+          tag.includes(query) ||
+          tagline.includes(query) ||
+          p.name.toLowerCase().includes(query)
+        );
+      })
     : ALL_PRODUCTS.slice(0, 3);
 
   const matchingRecipes = query
-    ? COOKING_VERBS.filter(
-        (r) =>
+    ? COOKING_VERBS.filter((r) => {
+        const verb = t(`ways.verb.${r.id}`).toLowerCase();
+        const title = t(`ways.title.${r.id}`).toLowerCase();
+        return (
+          verb.includes(query) ||
+          title.includes(query) ||
           r.verb.toLowerCase().includes(query) ||
           r.recipeTitle.toLowerCase().includes(query) ||
           r.recommendedOil.toLowerCase().includes(query)
-      )
+        );
+      })
     : COOKING_VERBS.slice(0, 3);
 
   const solidHeader = isScrolled || searchOpen || mobileMenuOpen;
@@ -94,18 +112,18 @@ export default function Navbar({
             : 'bg-transparent text-[#fff4ec]'
         }`}
       >
-        <div className="h-[72px] px-[20px] md:px-[36px] flex items-center justify-between gap-6">
-          {/* Left: Signature Organic GRAZA Wordmark */}
+        <div className="h-[72px] px-[20px] md:px-[36px] flex items-center justify-between gap-4 md:gap-6">
+          {/* Left: Signature Organic SOLIA Wordmark */}
           <a
             href="#top"
             className="inline-flex items-center shrink-0 hover:opacity-85 transition-opacity"
-            aria-label="GRAZA Home"
+            aria-label={t('nav.homeAria')}
           >
-            <GrazaWordmarkSvg className="h-[28px] md:h-[36px] w-auto" />
+            <SoliaWordmarkSvg className="h-[28px] md:h-[36px] w-auto" />
           </a>
 
-          {/* Right Cluster: Nav Links + Search, Account, Cart [N] Pills */}
-          <div className="flex items-center gap-6 md:gap-8">
+          {/* Right Cluster: Nav Links + EN|VI, Search, Account, Cart [N] Pills */}
+          <div className="flex items-center gap-5 md:gap-7">
             <nav
               aria-label="Primary"
               className="hidden md:flex items-center gap-7"
@@ -113,11 +131,11 @@ export default function Navbar({
             >
               {NAV_LINKS.map((link) => (
                 <a
-                  key={link.label}
+                  key={link.key}
                   href={link.href}
-                  className="text-[14px] lg:text-[15px] leading-none tracking-[-0.01em] hover:underline underline-offset-4 transition-opacity"
+                  className="text-[14px] lg:text-[15px] leading-none tracking-[-0.01em] hover:underline underline-offset-4 transition-opacity whitespace-nowrap"
                 >
-                  {link.label}
+                  {t(link.key)}
                 </a>
               ))}
             </nav>
@@ -125,12 +143,30 @@ export default function Navbar({
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                onClick={toggleLang}
+                aria-label={t('nav.langSwitchAria')}
+                style={{ fontFamily: 'var(--font-typewriter-mono)' }}
+                className="hidden sm:inline-flex items-center gap-1 h-10 px-3 rounded-full border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] text-[12px] uppercase tracking-[0.06em] hover:bg-[#d1e030] transition-colors cursor-pointer"
+              >
+                <span className={lang === 'en' ? 'font-bold underline underline-offset-2' : 'opacity-60'}>
+                  EN
+                </span>
+                <span aria-hidden="true" className="opacity-45">
+                  |
+                </span>
+                <span className={lang === 'vi' ? 'font-bold underline underline-offset-2' : 'opacity-60'}>
+                  VI
+                </span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => {
                   setSearchOpen((prev) => !prev);
                   setAccountOpen(false);
                   setMobileMenuOpen(false);
                 }}
-                aria-label="Toggle search"
+                aria-label={t('nav.searchAria')}
                 aria-expanded={searchOpen}
                 className="w-10 h-10 rounded-full border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] flex items-center justify-center hover:bg-[#d1e030] transition-colors cursor-pointer"
               >
@@ -148,7 +184,7 @@ export default function Navbar({
                   setSearchOpen(false);
                   setMobileMenuOpen(false);
                 }}
-                aria-label="Account"
+                aria-label={t('nav.accountAria')}
                 aria-expanded={accountOpen}
                 className="w-10 h-10 rounded-full border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] flex items-center justify-center overflow-hidden hover:bg-[#d1e030] transition-colors cursor-pointer"
               >
@@ -172,11 +208,11 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenCart}
-                aria-label={`Open cart with ${cartCount} items`}
+                aria-label={t('nav.openCartAria', { count: cartCount })}
                 style={{ fontFamily: 'var(--font-typewriter-mono)' }}
                 className="h-10 rounded-full border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] px-5 text-[14px] leading-none tracking-[-0.01em] flex items-center justify-center hover:bg-[#d1e030] transition-colors cursor-pointer whitespace-nowrap"
               >
-                Cart [{cartCount}]
+                {t('nav.cart', { count: cartCount })}
               </button>
 
               <button
@@ -186,7 +222,7 @@ export default function Navbar({
                   setSearchOpen(false);
                   setAccountOpen(false);
                 }}
-                aria-label="Toggle menu"
+                aria-label={t('nav.menuAria')}
                 aria-expanded={mobileMenuOpen}
                 className="md:hidden w-10 h-10 rounded-full border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] flex items-center justify-center cursor-pointer"
               >
@@ -201,16 +237,16 @@ export default function Navbar({
           <div className="bg-[#fff4ec] text-[#3c422e] border-t border-[#3c422e] px-[20px] md:px-[36px] py-6">
             <div className="max-w-5xl mx-auto">
               <div className="flex items-center gap-3">
-                <label htmlFor="graza-search" className="sr-only">
-                  Search Graza oils and recipes
+                <label htmlFor="solia-search" className="sr-only">
+                  {t('nav.searchLabel')}
                 </label>
                 <input
-                  id="graza-search"
+                  id="solia-search"
                   type="search"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search Drizzle, Sizzle, chips, focaccia, sear..."
+                  placeholder={t('nav.searchPlaceholder')}
                   className="w-full rounded-[10px] border border-[#3c422e] bg-[#fff4ec] px-4 py-3 text-[16px] text-[#3c422e] placeholder:text-[#3c422e]/55"
                 />
                 {searchQuery && (
@@ -219,7 +255,7 @@ export default function Navbar({
                     onClick={() => setSearchQuery('')}
                     className="rounded-[10px] border border-[#3c422e] px-4 py-3 text-[14px] hover:bg-[#f6e6d9] cursor-pointer"
                   >
-                    Clear
+                    {t('nav.clear')}
                   </button>
                 )}
               </div>
@@ -227,11 +263,11 @@ export default function Navbar({
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
                   <p className="graza-badge mb-3">
-                    Products ({matchingProducts.length})
+                    {t('nav.products', { count: matchingProducts.length })}
                   </p>
                   {matchingProducts.length === 0 ? (
                     <p className="text-[14px] text-[#3c422e]/75">
-                      No bottles matched &ldquo;{searchQuery}&rdquo;.
+                      {t('nav.noProducts', { query: searchQuery })}
                     </p>
                   ) : (
                     <ul className="space-y-3">
@@ -243,15 +279,15 @@ export default function Navbar({
                           <div className="flex items-center gap-3 min-w-0">
                             <img
                               src={product.image}
-                              alt={product.name}
+                              alt={getProductName(product)}
                               className="w-12 h-12 rounded-[10px] object-cover shrink-0 bg-[#f6e6d9]"
                             />
                             <div className="min-w-0">
                               <p className="text-[16px] font-medium truncate">
-                                {product.name} — ${product.price}
+                                {getProductName(product)} — ${product.price}
                               </p>
                               <p className="text-[13px] text-[#3c422e]/75 truncate">
-                                {product.subtitle}
+                                {getProductSubtitle(product)}
                               </p>
                             </div>
                           </div>
@@ -263,7 +299,7 @@ export default function Navbar({
                             }}
                             className="shrink-0 rounded-full border border-[#3c422e] bg-[#d1e030] px-3.5 py-1.5 text-[12px] uppercase tracking-wider font-medium hover:bg-[#3c422e] hover:text-[#fff4ec] transition-colors cursor-pointer"
                           >
-                            + Add
+                            {t('nav.add')}
                           </button>
                         </li>
                       ))}
@@ -273,11 +309,11 @@ export default function Navbar({
 
                 <div>
                   <p className="graza-badge mb-3">
-                    Glog Recipes ({matchingRecipes.length})
+                    {t('nav.recipes', { count: matchingRecipes.length })}
                   </p>
                   {matchingRecipes.length === 0 ? (
                     <p className="text-[14px] text-[#3c422e]/75">
-                      No recipes matched &ldquo;{searchQuery}&rdquo;.
+                      {t('nav.noRecipes', { query: searchQuery })}
                     </p>
                   ) : (
                     <ul className="space-y-3">
@@ -294,10 +330,11 @@ export default function Navbar({
                             />
                             <div className="min-w-0">
                               <p className="text-[15px] font-medium truncate">
-                                {recipe.verb}: {recipe.recipeTitle}
+                                {t(`ways.verb.${recipe.id}`)}: {t(`ways.title.${recipe.id}`)}
                               </p>
                               <p className="text-[13px] text-[#3c422e]/75">
-                                {recipe.prepTime} · Best with {recipe.recommendedOil}
+                                {recipe.prepTime} ·{' '}
+                                {t('nav.bestWithShort', { oil: recipe.recommendedOil })}
                               </p>
                             </div>
                           </div>
@@ -309,7 +346,7 @@ export default function Navbar({
                             }}
                             className="shrink-0 text-[13px] underline underline-offset-4 hover:opacity-75 cursor-pointer"
                           >
-                            Open →
+                            {t('nav.open')}
                           </button>
                         </li>
                       ))}
@@ -329,14 +366,34 @@ export default function Navbar({
           >
             {NAV_LINKS.map((link) => (
               <a
-                key={link.label}
+                key={link.key}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-[20px] leading-snug border-b border-[#3c422e]/20 pb-3"
               >
-                {link.label}
+                {t(link.key)}
               </a>
             ))}
+            <div className="pt-1 flex items-center justify-between">
+              <span className="graza-badge text-[12px]">{t('nav.langSwitchAria')}</span>
+              <button
+                type="button"
+                onClick={toggleLang}
+                aria-label={t('nav.langSwitchAria')}
+                style={{ fontFamily: 'var(--font-typewriter-mono)' }}
+                className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] text-[12px] uppercase tracking-[0.06em] hover:bg-[#d1e030] transition-colors cursor-pointer"
+              >
+                <span className={lang === 'en' ? 'font-bold underline underline-offset-2' : 'opacity-60'}>
+                  EN
+                </span>
+                <span aria-hidden="true" className="opacity-45">
+                  |
+                </span>
+                <span className={lang === 'vi' ? 'font-bold underline underline-offset-2' : 'opacity-60'}>
+                  VI
+                </span>
+              </button>
+            </div>
           </nav>
         )}
       </header>
@@ -348,7 +405,7 @@ export default function Navbar({
           onClick={() => setAccountOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Graza Account"
+          aria-label={t('account.dialogAria')}
         >
           <div
             className="w-full max-w-md rounded-[20px] border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] p-7"
@@ -356,15 +413,15 @@ export default function Navbar({
           >
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
-                <p className="graza-badge mb-2">✦ GRAZA CLUB ✦</p>
+                <p className="graza-badge mb-2">{t('account.badge')}</p>
                 <h2 className="font-editorial-display text-[46px] leading-[0.95]">
-                  {accountSignedIn ? 'Welcome back.' : 'Your Pantry.'}
+                  {accountSignedIn ? t('account.welcomeBack') : t('account.yourPantry')}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setAccountOpen(false)}
-                aria-label="Close account modal"
+                aria-label={t('account.close')}
                 className="w-9 h-9 rounded-full border border-[#3c422e] flex items-center justify-center hover:bg-[#f6e6d9] cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -374,25 +431,22 @@ export default function Navbar({
             {accountSignedIn ? (
               <div className="space-y-4">
                 <p className="text-[16px] leading-relaxed">
-                  Signed in as <span className="font-bold">{accountSignedIn}</span>. Manage your
-                  squeeze refills and fresh harvest drops anytime.
+                  {t('account.signedInAs', { email: accountSignedIn })}
                 </p>
                 <button
                   type="button"
                   onClick={() => setAccountSignedIn(null)}
                   className="w-full rounded-[10px] border border-[#3c422e] bg-[#f6e6d9] py-3 text-[15px] font-medium hover:bg-[#d1e030] transition-colors cursor-pointer"
                 >
-                  Sign Out
+                  {t('account.signOut')}
                 </button>
               </div>
             ) : (
               <form onSubmit={handleAccountSubmit} className="space-y-4">
-                <p className="text-[15px] leading-relaxed">
-                  Sign in with your email to track refills, manage subscriptions, and save recipes.
-                </p>
+                <p className="text-[15px] leading-relaxed">{t('account.signInPrompt')}</p>
                 <div>
                   <label htmlFor="account-email" className="block text-[13px] mb-1.5">
-                    Email address
+                    {t('account.emailLabel')}
                   </label>
                   <input
                     id="account-email"
@@ -400,7 +454,7 @@ export default function Navbar({
                     required
                     value={accountEmail}
                     onChange={(e) => setAccountEmail(e.target.value)}
-                    placeholder="you@kitchen.com"
+                    placeholder={t('account.emailPlaceholder')}
                     className="w-full rounded-[10px] border border-[#3c422e] bg-[#fff4ec] px-4 py-3 text-[16px] text-[#3c422e] placeholder:text-[#3c422e]/50"
                   />
                 </div>
@@ -408,7 +462,7 @@ export default function Navbar({
                   type="submit"
                   className="w-full rounded-[10px] border border-[#3c422e] bg-[#d1e030] py-3.5 text-[15px] font-bold uppercase tracking-[0.08em] hover:bg-[#3c422e] hover:text-[#fff4ec] transition-colors cursor-pointer"
                 >
-                  Continue
+                  {t('account.continue')}
                 </button>
               </form>
             )}

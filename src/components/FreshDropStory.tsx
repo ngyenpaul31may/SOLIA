@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useI18n } from '../i18n/i18n';
 import {
   HappyOlivesIllustration,
   HarvesterIllustration,
@@ -7,6 +8,7 @@ import {
 } from './Illustrations';
 
 export default function FreshDropStory() {
+  const { t } = useI18n();
   const sectionRef = useRef<HTMLElement>(null);
   const [dropProgress, setDropProgress] = useState(0);
 
@@ -51,16 +53,16 @@ export default function FreshDropStory() {
     >
       <div className="max-w-[1280px] mx-auto">
         {/* Top Center: Dripping Olive Tap */}
-        <div className="flex justify-center mb-6 md:mb-10">
+        <div data-reveal="" className="flex justify-center mb-6 md:mb-10">
           <OliveTapIllustration className="w-36 md:w-44 h-auto text-[#3c422e]" />
         </div>
 
         {/* Asymmetric Giant Headline + Center Scroll-Linked Drop Track */}
         <div className="relative grid grid-cols-1 md:grid-cols-[1fr_96px_1fr] items-start gap-6 md:gap-4">
           {/* Left Headline */}
-          <div className="md:text-right md:pr-4">
+          <div data-reveal="" className="md:text-right md:pr-4">
             <h2 className="font-editorial-display text-[54px] sm:text-[68px] lg:text-[90px] leading-[0.92] tracking-[-0.03em] text-[#3c422e]">
-              Olive oil so fresh,
+              {t('story.headlineLeft')}
             </h2>
           </div>
 
@@ -81,9 +83,9 @@ export default function FreshDropStory() {
           </div>
 
           {/* Right Offset Headline */}
-          <div className="md:pt-[84px] lg:pt-[110px] md:pl-4">
+          <div data-reveal="" className="md:pt-[84px] lg:pt-[110px] md:pl-4">
             <p className="font-editorial-display text-[54px] sm:text-[68px] lg:text-[90px] leading-[0.92] tracking-[-0.03em] text-[#3c422e]">
-              you can taste it.
+              {t('story.headlineRight')}
             </p>
           </div>
         </div>
@@ -96,30 +98,34 @@ export default function FreshDropStory() {
         {/* Two Staggered Editorial Story Blocks */}
         <div className="mt-10 md:mt-6 grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-20 items-start">
           {/* Left Block: Fresh is Best */}
-          <div className="max-w-[380px] mx-auto md:mx-0 md:ml-auto md:mr-10 text-center md:text-left">
+          <div
+            data-reveal=""
+            className="max-w-[380px] mx-auto md:mx-0 md:ml-auto md:mr-10 text-center md:text-left"
+          >
             <div className="flex justify-center md:justify-start mb-5">
               <HarvesterIllustration className="w-40 md:w-44 h-auto text-[#3c422e]" />
             </div>
             <h3 className="graza-badge text-[13px] tracking-[0.12em] font-medium mb-3">
-              FRESH IS BEST
+              {t('story.freshHeading')}
             </h3>
             <p className="text-[16px] md:text-[18px] leading-[1.5] text-[#3c422e]">
-              Our olives are picked from a really big field — then bottled and shipped directly to
-              your door.
+              {t('story.freshBody')}
             </p>
           </div>
 
           {/* Right Block: Offset Lower */}
-          <div className="max-w-[380px] mx-auto md:mx-0 md:ml-10 md:mt-24 text-center md:text-left">
+          <div
+            data-reveal=""
+            className="max-w-[380px] mx-auto md:mx-0 md:ml-10 md:mt-24 text-center md:text-left"
+          >
             <div className="flex justify-center md:justify-start mb-5">
               <HappyOlivesIllustration className="w-40 md:w-44 h-auto text-[#3c422e]" />
             </div>
             <h3 className="graza-badge text-[13px] tracking-[0.12em] font-medium mb-3">
-              HAPPY OLIVES, HAPPY OIL
+              {t('story.happyHeading')}
             </h3>
             <p className="text-[16px] md:text-[18px] leading-[1.5] text-[#3c422e]">
-              The best olives make the best oil. We particularly love varietals with peppery,
-              fruity tasting notes!
+              {t('story.happyBody')}
             </p>
           </div>
         </div>

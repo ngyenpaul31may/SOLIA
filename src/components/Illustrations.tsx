@@ -3,51 +3,62 @@ import type { SVGProps } from 'react';
 type IllustrationProps = SVGProps<SVGSVGElement>;
 
 /**
- * Signature chunky organic-retro "GRAZA" brand wordmark with soft Mediterranean curves
+ * Signature chunky organic-retro "SOLIA" brand wordmark with soft Mediterranean curves
  * and flared terminals, matching both the navbar logo and full-width showcase lockup.
  */
-export function GrazaWordmarkSvg({ className = 'w-full h-auto', ...props }: IllustrationProps) {
+export function SoliaWordmarkSvg({ className = 'w-full h-auto', ...props }: IllustrationProps) {
   return (
     <svg
       viewBox="0 0 436 108"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="GRAZA"
+      aria-label="SOLIA"
       className={className}
       {...props}
     >
-      {/* G — plump rounded bowl, curled top teardrop terminal, crisp inward spur */}
+      {/* S — plump Mediterranean curve with curled teardrop top & bottom terminals */}
       <path
-        d="M52 10C22 10 6 31 6 57C6 84 22 100 48 100C61 100 71 95 77 88L79 97C80 99 82 100 84 100H90C93 100 94 98 93 95C90 90 89 83 89 72V57C89 52 86 49 81 49H56C51 49 48 52 48 56C48 60 51 63 56 63H67V71C67 80 60 85 50 85C34 85 26 73 26 56C26 38 35 24 51 24C61 24 68 29 71 37C73 41 77 42 82 40C87 38 89 34 87 28C81 16 69 10 52 10Z"
+        d="M79 24C75 14 63 10 47 10C25 10 11 21 11 37C11 53 23 59 42 63L52 65C62 67 66 70 66 75C66 82 58 86 46 86C34 86 27 81 24 73C22 69 18 68 13 70C8 72 6 76 8 82C13 94 27 100 47 100C71 100 86 88 86 71C86 55 74 48 54 44L44 42C34 40 30 37 30 33C30 27 37 24 47 24C57 24 63 27 66 33C68 37 72 38 77 36C82 34 83 30 79 24Z"
         fill="currentColor"
       />
 
-      {/* R — flared serif stem, plump upper bowl, signature sweeping curved leg */}
+      {/* O — warm plump oval bowl echoing the olive silhouette */}
       <path
-        d="M106 12C102 12 100 15 100 18C100 22 103 24 107 26C109 27 110 30 110 35V79C110 84 109 87 106 89C102 91 100 93 100 96C100 99 103 100 108 100H134C138 100 140 98 140 95C140 92 138 90 135 89C132 87 131 84 131 79V64H139C145 64 149 67 153 76L159 88C164 97 171 101 180 100C186 99 190 95 189 91C188 87 185 86 181 86C177 86 174 83 171 76L164 62C175 57 181 47 181 36C181 20 168 12 146 12H106ZM131 26H145C155 26 161 31 161 39C161 47 155 51 144 51H131V26Z"
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M141 10C113 10 97 30 97 55C97 80 113 100 141 100C169 100 185 80 185 55C185 30 169 10 141 10ZM141 24C125 24 117 37 117 55C117 73 125 86 141 86C157 86 165 73 165 55C165 37 157 24 141 24Z"
+        fill="currentColor"
+      />
+
+      {/* L — flared serif vertical stem with sweeping upturned foot */}
+      <path
+        d="M206 12C201 12 199 15 199 18C199 22 202 24 206 26C209 27 210 30 210 35V79C210 84 209 87 206 89C202 91 199 93 199 96C199 99 202 100 207 100H264C269 100 273 97 274 91L276 76C277 71 274 68 269 68C265 68 262 71 260 76C257 83 251 85 241 85H231V35C231 30 232 27 235 26C239 24 242 22 242 18C242 15 239 12 234 12H206Z"
+        fill="currentColor"
+      />
+
+      {/* I — sturdy flared serif column */}
+      <path
+        d="M294 12C289 12 286 15 286 18C286 22 289 24 294 26C297 27 298 30 298 35V77C298 82 297 85 294 87C289 89 286 92 286 96C286 99 289 100 294 100H324C329 100 332 99 332 96C332 92 329 89 324 87C321 85 320 82 320 77V35C320 30 321 27 324 26C329 24 332 22 332 18C332 15 329 12 324 12H294Z"
         fill="currentColor"
       />
 
       {/* A — organic tapered legs with soft flared feet & low warm crossbar */}
       <path
-        d="M225 11C219 11 215 14 213 20L192 80C190 86 188 88 185 90C182 91 181 94 182 97C183 99 185 100 190 100H210C214 100 216 98 216 95C216 92 214 90 212 89C209 88 209 85 210 80L213 72H239L242 81C243 85 243 88 240 89C238 90 236 92 236 95C236 98 239 100 243 100H268C272 100 274 98 274 95C274 92 272 90 269 89C266 87 264 84 261 77L239 20C236 14 232 11 225 11ZM217 58L226 32L235 58H217Z"
-        fill="currentColor"
-      />
-
-      {/* Z — wavy Mediterranean top & bottom strokes with bold flowing diagonal */}
-      <path
-        d="M286 12C281 12 278 15 278 21L277 32C277 36 280 39 284 39C288 39 290 36 292 32C295 27 300 26 309 26H326L282 81C278 86 277 90 278 95C279 98 282 100 287 100H343C348 100 352 97 353 91L355 78C356 74 353 71 349 71C345 71 343 74 340 78C337 83 331 85 321 85H305L349 29C353 24 354 20 353 16C352 13 349 12 344 12H286Z"
-        fill="currentColor"
-      />
-
-      {/* A — matching second organic A */}
-      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M388 11C382 11 378 14 376 20L356 80C354 86 352 88 349 90C346 91 345 94 346 97C347 99 349 100 354 100H374C378 100 380 98 380 95C380 92 378 90 376 89C373 88 373 85 374 80L377 72H403L406 81C407 85 407 88 404 89C402 90 400 92 400 95C400 98 403 100 407 100H429C433 100 435 98 435 95C435 92 433 90 430 89C427 87 425 84 422 77L402 20C399 14 395 11 388 11ZM381 58L390 32L399 58H381Z"
         fill="currentColor"
       />
     </svg>
   );
+}
+
+/**
+ * Legacy export kept for backwards compatibility; renders the SOLIA brand wordmark.
+ */
+export function GrazaWordmarkSvg(props: IllustrationProps) {
+  return <SoliaWordmarkSvg {...props} />;
 }
 
 /**

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { COOKING_VERBS, type CookingVerb } from '../data/grazaData';
+import { useI18n } from '../i18n/i18n';
 import { HandDrawnOvalSvg } from './Illustrations';
 
 interface WaysToGrazaSectionProps {
@@ -20,6 +21,7 @@ const VERB_STYLES: Record<string, { size: string; rotate: string; offset: string
 const MARQUEE_CHUNKS = Array.from({ length: 10 }, (_, idx) => idx);
 
 export default function WaysToGrazaSection({ onOpenRecipe }: WaysToGrazaSectionProps) {
+  const { t } = useI18n();
   const [activeId, setActiveId] = useState<string>(COOKING_VERBS[0].id);
   const activeVerb = COOKING_VERBS.find((item) => item.id === activeId) ?? COOKING_VERBS[0];
 
@@ -41,7 +43,7 @@ export default function WaysToGrazaSection({ onOpenRecipe }: WaysToGrazaSectionP
                   key={`${dup}-${chunk}`}
                   className="graza-badge text-[13px] tracking-[0.16em] px-6 whitespace-nowrap"
                 >
-                  SO MANY WAYS TO GRAZA <span className="ml-6">✦</span>
+                  {t('ways.marquee')} <span className="ml-6">✦</span>
                 </span>
               ))}
             </div>
@@ -52,10 +54,10 @@ export default function WaysToGrazaSection({ onOpenRecipe }: WaysToGrazaSectionP
       {/* 50/50 Split Content */}
       <div className="px-[24px] md:px-[48px] py-[60px] md:py-[80px] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {/* Left Column: Scattered Cooking Verb Cluster */}
-        <div className="flex flex-col items-center lg:items-start">
+        <div data-reveal="" className="flex flex-col items-center lg:items-start">
           <div
             role="tablist"
-            aria-label="Choose a cooking method"
+            aria-label={t('ways.chooseMethod')}
             className="w-full max-w-[520px] grid grid-cols-2 gap-x-6 gap-y-4 items-center"
           >
             {COOKING_VERBS.map((item) => {
@@ -74,7 +76,7 @@ export default function WaysToGrazaSection({ onOpenRecipe }: WaysToGrazaSectionP
                     onClick={() => setActiveId(item.id)}
                     className={`relative inline-flex items-center justify-center px-6 py-2.5 font-editorial-display leading-[0.95] tracking-[-0.025em] text-[#3c422e] transition-transform hover:scale-105 cursor-pointer ${style.size} ${style.rotate}`}
                   >
-                    <span className="relative z-10">{item.verb}</span>
+                    <span className="relative z-10">{t(`ways.verb.${item.id}`)}</span>
                     {isActive && (
                       <HandDrawnOvalSvg className="absolute inset-0 w-full h-full text-[#3c422e] pointer-events-none" />
                     )}
@@ -90,13 +92,13 @@ export default function WaysToGrazaSection({ onOpenRecipe }: WaysToGrazaSectionP
               onClick={() => onOpenRecipe(activeVerb)}
               className="rounded-[10px] border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] px-7 py-3.5 text-[15px] font-medium hover:bg-[#3c422e] hover:text-[#fff4ec] transition-colors cursor-pointer"
             >
-              More Recipes On The Glog
+              {t('ways.moreRecipes')}
             </button>
           </div>
         </div>
 
         {/* Right Column: Inline Recipe Card (Floats on Squeeze Bottle Green, No Box/Border) */}
-        <div className="w-full max-w-[600px] mx-auto lg:mx-0 lg:ml-auto">
+        <div data-reveal="" className="w-full max-w-[600px] mx-auto lg:mx-0 lg:ml-auto">
           <div className="overflow-hidden rounded-[20px] bg-[#f6e6d9]">
             <img
               key={activeVerb.id}
@@ -109,10 +111,11 @@ export default function WaysToGrazaSection({ onOpenRecipe }: WaysToGrazaSectionP
           <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-[15px] md:text-[16px] text-[#3c422e]">
-                Recipe: <span className="font-medium">{activeVerb.recipeTitle}</span>
+                {t('ways.recipePrefix')}{' '}
+                <span className="font-medium">{t(`ways.title.${activeVerb.id}`)}</span>
               </p>
               <p className="text-[13px] text-[#3c422e]/80 mt-0.5">
-                {activeVerb.prepTime} · Best with Graza {activeVerb.recommendedOil}
+                {activeVerb.prepTime} · {t('ways.bestWith', { oil: activeVerb.recommendedOil })}
               </p>
             </div>
 
@@ -121,7 +124,7 @@ export default function WaysToGrazaSection({ onOpenRecipe }: WaysToGrazaSectionP
               onClick={() => onOpenRecipe(activeVerb)}
               className="self-start sm:self-auto shrink-0 text-[15px] font-medium underline underline-offset-4 text-[#3c422e] hover:opacity-70 transition-opacity cursor-pointer"
             >
-              MAKE THIS DISH →
+              {t('ways.makeThisDish')}
             </button>
           </div>
         </div>

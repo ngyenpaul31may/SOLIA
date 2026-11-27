@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { CATALOG_BY_ID, type Product, type ProductId } from '../data/grazaData';
+import { useI18n } from '../i18n/i18n';
 import {
   FREE_SHIPPING_THRESHOLD,
   getCartTotals,
@@ -26,6 +27,7 @@ export default function CartDrawer({
   onRemoveItem,
   onClearCart,
 }: CartDrawerProps) {
+  const { t } = useI18n();
   const [checkedOut, setCheckedOut] = useState(false);
 
   useEffect(() => {
@@ -45,6 +47,9 @@ export default function CartDrawer({
   const totals = getCartTotals(items);
   const trioProduct = CATALOG_BY_ID.trio;
 
+  const getProductName = (product: Product) =>
+    product.id === 'chips' ? t('shop.chips.name') : product.name;
+
   const handleCheckout = () => {
     setCheckedOut(true);
     onClearCart();
@@ -56,7 +61,7 @@ export default function CartDrawer({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Shopping cart"
+      aria-label={t('cart.dialogAria')}
     >
       <aside
         className="w-full max-w-[440px] h-full bg-[#fff4ec] text-[#3c422e] border-l border-[#3c422e] flex flex-col"
@@ -65,15 +70,15 @@ export default function CartDrawer({
         {/* Header */}
         <div className="px-6 py-5 border-b border-[#3c422e] flex items-center justify-between">
           <div>
-            <p className="graza-badge text-[11px] mb-1">YOUR PANTRY BAG</p>
+            <p className="graza-badge text-[11px] mb-1">{t('cart.bagLabel')}</p>
             <h2 className="font-editorial-display text-[46px] leading-none">
-              Cart ({totals.itemCount})
+              {t('cart.title', { count: totals.itemCount })}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close cart"
+            aria-label={t('cart.close')}
             className="w-9 h-9 rounded-full border border-[#3c422e] flex items-center justify-center hover:bg-[#f6e6d9] cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -83,16 +88,12 @@ export default function CartDrawer({
         {/* Free Shipping Progress Bar ($50 Threshold) */}
         <div className="px-6 py-4 bg-[#f6e6d9] border-b border-[#3c422e]">
           <p className="text-[13px] mb-2">
-            {totals.qualifiesForFreeShipping ? (
-              <span>
-                You unlocked <strong>FREE shipping</strong>!
-              </span>
-            ) : (
-              <span>
-                Add <strong>${totals.remainingForFreeShipping}</strong> more for free shipping (over $
-                {FREE_SHIPPING_THRESHOLD})
-              </span>
-            )}
+            {totals.qualifiesForFreeShipping
+              ? t('cart.freeShippingUnlocked')
+              : t('cart.freeShippingRemaining', {
+                  amount: totals.remainingForFreeShipping,
+                  threshold: FREE_SHIPPING_THRESHOLD,
+                })}
           </p>
           <div className="w-full h-2.5 rounded-full border border-[#3c422e] bg-[#fff4ec] overflow-hidden">
             <div
@@ -106,28 +107,26 @@ export default function CartDrawer({
         <div className="flex-1 overflow-y-auto px-6 py-6">
           {checkedOut ? (
             <div className="rounded-[20px] border border-[#3c422e] bg-[#f6e6d9] p-6 text-center space-y-3">
-              <p className="graza-badge">✦ ORDER CONFIRMED ✦</p>
+              <p className="graza-badge">{t('cart.orderConfirmedBadge')}</p>
               <h3 className="font-editorial-display text-[46px] leading-[0.95]">
-                Fresh oil is on the way.
+                {t('cart.orderConfirmedTitle')}
               </h3>
-              <p className="text-[15px] leading-relaxed">
-                Thanks for squeezing with Graza! Your kitchen lineup is being packed fresh.
-              </p>
+              <p className="text-[15px] leading-relaxed">{t('cart.orderConfirmedBody')}</p>
               <button
                 type="button"
                 onClick={onClose}
                 className="mt-2 rounded-[10px] border border-[#3c422e] bg-[#d1e030] px-6 py-2.5 text-[14px] font-bold uppercase tracking-[0.08em] hover:bg-[#3c422e] hover:text-[#fff4ec] transition-colors cursor-pointer"
               >
-                Continue Exploring
+                {t('cart.continueExploring')}
               </button>
             </div>
           ) : items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-8">
               <p className="font-editorial-display text-[46px] leading-[0.95] mb-3">
-                Your cart is empty.
+                {t('cart.empty')}
               </p>
               <p className="text-[15px] text-[#3c422e]/80 max-w-[280px] mb-7">
-                Start with our full kitchen lineup and save on Drizzle, Sizzle, and Frizzle.
+                {t('cart.emptyBody')}
               </p>
 
               {/* Empty-Cart Quick-Add Suggestion for The Trio ($49) */}
@@ -139,7 +138,7 @@ export default function CartDrawer({
                     className="w-20 h-20 rounded-[14px] object-cover shrink-0 bg-[#fff4ec]"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="graza-badge text-[10px]">{trioProduct.tag}</p>
+                    <p className="graza-badge text-[10px]">{t('shop.trio.tag')}</p>
                     <p className="text-[16px] font-medium truncate mt-0.5">
                       {trioProduct.name} — ${trioProduct.price}
                     </p>
@@ -148,7 +147,7 @@ export default function CartDrawer({
                       onClick={() => onAddItem(trioProduct)}
                       className="mt-2 rounded-full border border-[#3c422e] bg-[#d1e030] px-4 py-1.5 text-[12px] font-bold uppercase tracking-wider hover:bg-[#3c422e] hover:text-[#fff4ec] transition-colors cursor-pointer"
                     >
-                      + Quick Add (${trioProduct.price})
+                      {t('cart.quickAdd', { price: trioProduct.price })}
                     </button>
                   </div>
                 </div>
@@ -156,68 +155,69 @@ export default function CartDrawer({
             </div>
           ) : (
             <ul className="space-y-5">
-              {items.map(({ product, quantity }) => (
-                <li
-                  key={product.id}
-                  className="flex gap-4 pb-5 border-b border-[#3c422e]/25 last:border-b-0"
-                >
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-20 h-24 rounded-[20px] object-cover shrink-0 bg-[#f6e6d9]"
-                  />
+              {items.map(({ product, quantity }) => {
+                const name = getProductName(product);
+                return (
+                  <li
+                    key={product.id}
+                    className="flex gap-4 pb-5 border-b border-[#3c422e]/25 last:border-b-0"
+                  >
+                    <img
+                      src={product.image}
+                      alt={name}
+                      className="w-20 h-24 rounded-[20px] object-cover shrink-0 bg-[#f6e6d9]"
+                    />
 
-                  <div className="flex-1 min-w-0 flex flex-col justify-between">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <h3 className="text-[16px] font-medium leading-snug truncate">
-                          {product.name}
-                        </h3>
-                        <p className="text-[13px] text-[#3c422e]/75 truncate">
-                          {product.subtitle} · {product.volume}
+                    <div className="flex-1 min-w-0 flex flex-col justify-between">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <h3 className="text-[16px] font-medium leading-snug truncate">{name}</h3>
+                          <p className="text-[13px] text-[#3c422e]/75 truncate">
+                            {t(`shop.${product.id}.subtitle`)} · {product.volume}
+                          </p>
+                        </div>
+                        <p className="text-[16px] font-medium shrink-0">
+                          ${product.price * quantity}
                         </p>
                       </div>
-                      <p className="text-[16px] font-medium shrink-0">
-                        ${product.price * quantity}
-                      </p>
-                    </div>
 
-                    <div className="mt-3 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-[10px] border border-[#3c422e] bg-[#fff4ec] divide-x divide-[#3c422e]">
+                      <div className="mt-3 flex items-center justify-between">
+                        <div className="inline-flex items-center rounded-[10px] border border-[#3c422e] bg-[#fff4ec] divide-x divide-[#3c422e]">
+                          <button
+                            type="button"
+                            onClick={() => onUpdateQuantity(product.id, quantity - 1)}
+                            aria-label={t('cart.decreaseQty', { name })}
+                            className="px-2.5 py-1.5 hover:bg-[#f6e6d9] cursor-pointer"
+                          >
+                            <Minus className="w-3.5 h-3.5" />
+                          </button>
+                          <span className="px-3 py-1 text-[14px]" aria-label={t('cart.quantity')}>
+                            {quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onUpdateQuantity(product.id, quantity + 1)}
+                            aria-label={t('cart.increaseQty', { name })}
+                            className="px-2.5 py-1.5 hover:bg-[#f6e6d9] cursor-pointer"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+
                         <button
                           type="button"
-                          onClick={() => onUpdateQuantity(product.id, quantity - 1)}
-                          aria-label={`Decrease quantity of ${product.name}`}
-                          className="px-2.5 py-1.5 hover:bg-[#f6e6d9] cursor-pointer"
+                          onClick={() => onRemoveItem(product.id)}
+                          aria-label={`${t('cart.remove')} ${name}`}
+                          className="inline-flex items-center gap-1 text-[12px] text-[#3c422e]/80 hover:text-[#3c422e] underline underline-offset-4 cursor-pointer"
                         >
-                          <Minus className="w-3.5 h-3.5" />
-                        </button>
-                        <span className="px-3 py-1 text-[14px]" aria-label="Quantity">
-                          {quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onUpdateQuantity(product.id, quantity + 1)}
-                          aria-label={`Increase quantity of ${product.name}`}
-                          className="px-2.5 py-1.5 hover:bg-[#f6e6d9] cursor-pointer"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
+                          <Trash2 className="w-3.5 h-3.5" />
+                          {t('cart.remove')}
                         </button>
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={() => onRemoveItem(product.id)}
-                        aria-label={`Remove ${product.name}`}
-                        className="inline-flex items-center gap-1 text-[12px] text-[#3c422e]/80 hover:text-[#3c422e] underline underline-offset-4 cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        Remove
-                      </button>
                     </div>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
@@ -226,18 +226,16 @@ export default function CartDrawer({
         {items.length > 0 && !checkedOut && (
           <div className="px-6 py-5 border-t border-[#3c422e] bg-[#fff4ec] space-y-4">
             <div className="flex items-baseline justify-between">
-              <span className="text-[15px]">Subtotal</span>
+              <span className="text-[15px]">{t('cart.subtotal')}</span>
               <span className="text-[20px] font-medium">${totals.subtotal}</span>
             </div>
-            <p className="text-[12px] text-[#3c422e]/75">
-              Shipping & taxes calculated at checkout.
-            </p>
+            <p className="text-[12px] text-[#3c422e]/75">{t('cart.shippingNote')}</p>
             <button
               type="button"
               onClick={handleCheckout}
               className="w-full rounded-[10px] border border-[#3c422e] bg-[#d1e030] text-[#3c422e] py-4 text-[15px] font-bold uppercase tracking-[0.08em] hover:bg-[#3c422e] hover:text-[#fff4ec] transition-colors cursor-pointer"
             >
-              Proceed to Checkout — ${totals.subtotal}
+              {t('cart.checkout', { subtotal: totals.subtotal })}
             </button>
           </div>
         )}

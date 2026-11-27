@@ -74,7 +74,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'hero-wok',
     image: './images/hero-wok.jpg',
-    alt: 'Sizzling greens and aromatics cooking in a hot wok with Graza olive oil',
+    alt: 'Sizzling greens and aromatics cooking in a hot wok with SOLIA olive oil',
     badge: 'FRESH HARVEST',
     headline: 'Squeeze Every Drop.',
     subheadline: 'Single-origin Picual olive oil crafted for everyday cooking and bold finishing.',
@@ -84,7 +84,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'hero-chips',
     image: './images/hero-chips.jpg',
-    alt: 'Golden kettle-cooked potato chips fried in Sizzle Extra Virgin Olive Oil',
+    alt: 'Golden kettle-cooked potato chips fried in SOLIA Sizzle Extra Virgin Olive Oil',
     badge: 'BACK IN STOCK',
     headline: 'Crisp, Salty, Sizzled.',
     subheadline: 'Kettle-cooked exclusively in Sizzle Extra Virgin Olive Oil with Spanish sea salt.',
@@ -94,7 +94,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'hero-bottle',
     image: './images/hero-bottle.jpg',
-    alt: 'Graza Drizzle and Sizzle green squeeze bottles on a sunlit kitchen counter',
+    alt: 'SOLIA Drizzle and Sizzle green squeeze bottles on a sunlit kitchen counter',
     badge: 'NEVER BLENDED',
     headline: 'Good Oil, Good Food.',
     subheadline: 'Harvested in Jaen & Alentejo, bottled fresh so every squeeze tastes like peak season.',
@@ -113,7 +113,7 @@ export const PROMO_SLIDES: PromoSlide[] = [
     bgColor: '#9eef80',
     bgClass: 'bg-squeeze-bottle-green',
     image: './images/product-trio.jpg',
-    imageAlt: 'Graza Trio featuring Drizzle, Sizzle, and Frizzle bottles together',
+    imageAlt: 'SOLIA Trio featuring Drizzle, Sizzle, and Frizzle bottles together',
     productId: 'trio',
   },
   {
@@ -125,7 +125,7 @@ export const PROMO_SLIDES: PromoSlide[] = [
     bgColor: '#fbd535',
     bgClass: 'bg-mustard-sun',
     image: './images/promo-chips.jpg',
-    imageAlt: 'Bags and bowl of Graza olive oil kettle-cooked potato chips',
+    imageAlt: 'Bags and bowl of SOLIA olive oil kettle-cooked potato chips',
     productId: 'chips',
   },
   {
@@ -137,7 +137,7 @@ export const PROMO_SLIDES: PromoSlide[] = [
     bgColor: '#f6e6d9',
     bgClass: 'bg-buttery-peach',
     image: './images/hero-bottle.jpg',
-    imageAlt: 'Graza Drizzle and Sizzle squeeze bottles pouring golden extra virgin olive oil',
+    imageAlt: 'SOLIA Drizzle and Sizzle squeeze bottles pouring golden extra virgin olive oil',
     productId: 'drizzle',
   },
 ];
@@ -207,7 +207,7 @@ export const EXTRA_PRODUCTS: Product[] = [
     tag: 'PANTRY SNACK',
     price: 24,
     badge: 'BACK IN STOCK',
-    name: 'Graza Potato Chips (4-Pack)',
+    name: 'SOLIA Potato Chips (4-Pack)',
     volume: '4 x 5 OZ',
     subtitle: 'Kettle-Cooked in Sizzle EVOO',
     tagline: 'Shatteringly crisp with Spanish sea salt.',
@@ -247,10 +247,10 @@ export const COOKING_VERBS: CookingVerb[] = [
     recommendedOil: 'Frizzle',
     ingredients: [
       '3 lb boneless beef chuck roast, patted dry and salted generously',
-      '3 tbsp Graza Frizzle for hard searing',
+      '3 tbsp SOLIA Frizzle for hard searing',
       '1 cup dry white vermouth + 1 cup beef stock',
       '4 shallots, halved, and 6 smashed garlic cloves',
-      '1 cup chopped parsley, dill, capers, lemon zest, and 1/4 cup Graza Drizzle',
+      '1 cup chopped parsley, dill, capers, lemon zest, and 1/4 cup SOLIA Drizzle',
     ],
     steps: [
       'Heat Frizzle in a heavy Dutch oven over medium-high until shimmering; sear beef on all sides until deeply browned.',
@@ -259,7 +259,7 @@ export const COOKING_VERBS: CookingVerb[] = [
       'Whisk chopped herbs, capers, lemon zest, and generous pours of Drizzle; spoon over warm shredded beef.',
     ],
     image: './images/recipe-sear.jpg',
-    imageAlt: 'Vermouth braised beef topped with vibrant green herb relish',
+    imageAlt: 'SOLIA vermouth braised beef topped with vibrant green herb relish',
   },
   {
     id: 'fry',
@@ -272,7 +272,7 @@ export const COOKING_VERBS: CookingVerb[] = [
     recommendedOil: 'Frizzle',
     ingredients: [
       '8 oz halloumi cheese, sliced into 1/2-inch slabs',
-      '1/4 cup Graza Frizzle',
+      '1/4 cup SOLIA Frizzle',
       '2 thinly sliced shallots',
       '2 tbsp wildflower honey + lemon juice',
       'Fresh oregano leaves and flaky sea salt',
@@ -283,7 +283,7 @@ export const COOKING_VERBS: CookingVerb[] = [
       'Plate warm, scatter crispy shallots and oregano, then finish with honey and lemon.',
     ],
     image: './images/recipe-sear.jpg',
-    imageAlt: 'Golden pan-fried dish sizzling in olive oil',
+    imageAlt: 'SOLIA golden pan-fried halloumi sizzling in olive oil',
   },
   {
     id: 'grill',
@@ -297,8 +297,8 @@ export const COOKING_VERBS: CookingVerb[] = [
     ingredients: [
       '3 medium zucchini and yellow squash, cut into thick coins',
       '1 red onion, cut into wedges',
-      '3 tbsp Graza Sizzle + 1 tsp kosher salt',
-      '2 tbsp Graza Drizzle, grated garlic, and mint leaves',
+      '3 tbsp SOLIA Sizzle + 1 tsp kosher salt',
+      '2 tbsp SOLIA Drizzle, grated garlic, and mint leaves',
       '1 charred lemon for squeezing',
     ],
     steps: [
@@ -307,7 +307,7 @@ export const COOKING_VERBS: CookingVerb[] = [
       'Slide onto a warm platter, squeeze charred lemon over top, and finish generously with Drizzle and mint.',
     ],
     image: './images/recipe-grill.jpg',
-    imageAlt: 'Charred vegetables grilled over open flames with olive oil and herbs',
+    imageAlt: 'SOLIA charred vegetables grilled over open flames with olive oil and herbs',
   },
   {
     id: 'roast',
@@ -321,7 +321,7 @@ export const COOKING_VERBS: CookingVerb[] = [
     ingredients: [
       '2 pints cherry tomatoes on the vine',
       '1 head of garlic, cloves peeled',
-      '1/2 cup Graza Sizzle',
+      '1/2 cup SOLIA Sizzle',
       '3 sprigs fresh thyme and a pinch of chili flakes',
       'Warm sourdough and whipped ricotta for serving',
     ],
@@ -332,7 +332,7 @@ export const COOKING_VERBS: CookingVerb[] = [
       'Spoon warm tomatoes and infused oil over ricotta toast.',
     ],
     image: './images/recipe-roast.jpg',
-    imageAlt: 'Roasted seasonal vegetables glistening with golden olive oil',
+    imageAlt: 'SOLIA roasted seasonal vegetables glistening with golden olive oil',
   },
   {
     id: 'bake',
@@ -344,7 +344,7 @@ export const COOKING_VERBS: CookingVerb[] = [
     servings: '8 servings',
     recommendedOil: 'Sizzle',
     ingredients: [
-      '1 cup Graza Sizzle',
+      '1 cup SOLIA Sizzle',
       '1 3/4 cups all-purpose flour + 1 1/2 tsp baking powder',
       '3 large eggs and 1 cup granulated sugar',
       '3/4 cup whole milk, blood orange zest, and 1/3 cup fresh juice',
@@ -357,7 +357,7 @@ export const COOKING_VERBS: CookingVerb[] = [
       'Cool 15 minutes and serve with a final whisper of Drizzle and flaky salt.',
     ],
     image: './images/recipe-bake.jpg',
-    imageAlt: 'Golden olive oil citrus cake dusted with sugar on a warm ceramic plate',
+    imageAlt: 'SOLIA golden olive oil citrus cake dusted with sugar on a warm ceramic plate',
   },
   {
     id: 'garnish',
@@ -371,7 +371,7 @@ export const COOKING_VERBS: CookingVerb[] = [
     ingredients: [
       '8 oz fresh stracciatella or torn burrata',
       '2 ripe peaches or nectarines, wedged',
-      '3 tbsp Graza Drizzle',
+      '3 tbsp SOLIA Drizzle',
       '1/4 cup crushed roasted pistachios',
       'Torn basil, flaky salt, and freshly cracked black pepper',
     ],
@@ -381,7 +381,7 @@ export const COOKING_VERBS: CookingVerb[] = [
       'Squeeze generous ribbons of Drizzle over every inch and finish with flaky salt.',
     ],
     image: './images/recipe-roast.jpg',
-    imageAlt: 'Finished Mediterranean plate garnished with bright green olive oil',
+    imageAlt: 'SOLIA Mediterranean plate garnished with bright green olive oil',
   },
   {
     id: 'knead',
@@ -395,7 +395,7 @@ export const COOKING_VERBS: CookingVerb[] = [
     ingredients: [
       '4 cups bread flour and 2 cups warm water',
       '2 tsp instant yeast and 2 tsp kosher salt',
-      '1/3 cup Graza Sizzle (divided for pan and dimpling)',
+      '1/3 cup SOLIA Sizzle (divided for pan and dimpling)',
       '2 tbsp fresh rosemary needles and Maldon sea salt',
     ],
     steps: [
@@ -405,7 +405,7 @@ export const COOKING_VERBS: CookingVerb[] = [
       'Bake at 450F for 22 to 25 minutes until deeply golden and crisp.',
     ],
     image: './images/recipe-bake.jpg',
-    imageAlt: 'Golden crusty rosemary olive oil focaccia fresh from the oven',
+    imageAlt: 'SOLIA golden crusty rosemary olive oil focaccia fresh from the oven',
   },
 ];
 
@@ -413,48 +413,49 @@ export const SOCIAL_GALLERY: SocialItem[] = [
   {
     id: 'social-1',
     image: './images/recipe-sear.jpg',
-    alt: 'Braised beef topped with bright green herb relish',
-    handle: '@getgraza',
+    alt: 'SOLIA braised beef topped with bright green herb relish',
+    handle: '@getsolia',
     caption: 'Sunday sear + vermouth braise finished with a heavy pour of Drizzle.',
   },
   {
     id: 'social-2',
     image: './images/recipe-bake.jpg',
-    alt: 'Freshly baked olive oil cake sliced on a linen tablecloth',
-    handle: '@getgraza',
+    alt: 'SOLIA freshly baked olive oil cake sliced on a linen tablecloth',
+    handle: '@getsolia',
     caption: 'Baking with Sizzle makes every crumb taste like summer.',
   },
   {
     id: 'social-3',
     image: './images/social-table.jpg',
-    alt: 'Sunlit dinner table spread with Mediterranean plates and Graza bottles',
-    handle: '@getgraza',
+    alt: 'Sunlit dinner table spread with Mediterranean plates and SOLIA bottles',
+    handle: '@getsolia',
     caption: 'Pass the green bottles — dinner club at golden hour.',
   },
   {
     id: 'social-4',
     image: './images/social-pancakes.jpg',
-    alt: 'Fluffy golden pancakes drizzled with olive oil and maple syrup',
-    handle: '@getgraza',
+    alt: 'SOLIA fluffy golden pancakes drizzled with olive oil and maple syrup',
+    handle: '@getsolia',
     caption: 'Olive oil pancakes + flaky salt. Trust the squeeze.',
   },
   {
     id: 'social-5',
     image: './images/recipe-grill.jpg',
-    alt: 'Charred grilled vegetables glistening with olive oil',
-    handle: '@getgraza',
+    alt: 'SOLIA charred grilled vegetables glistening with olive oil',
+    handle: '@getsolia',
     caption: 'High-heat char meets bright Picual pepperiness.',
   },
   {
     id: 'social-6',
     image: './images/recipe-roast.jpg',
-    alt: 'Sheet pan roasted produce drizzled with extra virgin olive oil',
-    handle: '@getgraza',
+    alt: 'SOLIA sheet pan roasted produce drizzled with extra virgin olive oil',
+    handle: '@getsolia',
     caption: 'One sheet pan, a generous squeeze, zero leftovers.',
   },
 ];
 
 export const MARQUEE_ITEMS: string[] = [
+  'SO MANY WAYS TO SOLIA',
   '100% PICUAL OLIVES',
   'SINGLE ORIGIN',
   'NEVER BLENDED',
@@ -470,7 +471,7 @@ export const FOOTER_LINKS: FooterColumn[] = [
       { label: 'Sizzle', href: '#shop' },
       { label: 'Frizzle', href: '#shop' },
       { label: 'The Trio', href: '#promo' },
-      { label: 'Potato Chips', href: '#promo' },
+      { label: 'SOLIA Potato Chips', href: '#promo' },
       { label: 'Refill Cans', href: '#shop' },
     ],
   },
@@ -479,7 +480,7 @@ export const FOOTER_LINKS: FooterColumn[] = [
     links: [
       { label: 'Our Story', href: '#story' },
       { label: 'Harvest & Origin', href: '#story' },
-      { label: 'Glog (Recipes)', href: '#recipes' },
+      { label: 'Journal (Recipes)', href: '#recipes' },
       { label: 'Store Locator', href: '#footer' },
       { label: 'Wholesale', href: '#footer' },
       { label: 'FAQ', href: '#footer' },
