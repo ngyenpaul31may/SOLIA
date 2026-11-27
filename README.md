@@ -21,7 +21,7 @@
 
 ## Giới thiệu & Thành phần giao diện chính (About & UI Highlights)
 
-**SOLIA** (`solia-olive-oil`) — ghép từ **Sol** (nắng Địa Trung Hải) và **Olea** (cây ô-liu) — là storefront thương mại điện tử xây dựng bằng **React 19, TypeScript, Tailwind CSS v4 và Vite**, bám sát hệ thống thiết kế trong [`DESIGN.md`](DESIGN.md) với bảng màu ấm tự nhiên, đường viền mảnh Olive Ink (`#3c422e`), không đổ bóng (zero drop shadow) và nhịp điệu dàn trang editorial.
+**SOLIA** (`solia-olive-oil`) — ghép từ **Sol** (nắng Địa Trung Hải) và **Olea** (cây ô-liu) — là storefront thương mại điện tử xây dựng bằng **React 19, TypeScript, Tailwind CSS v4 và Vite**, với bảng màu ấm tự nhiên, đường viền mảnh Olive Ink (`#3c422e`), không đổ bóng (zero drop shadow) và nhịp điệu dàn trang editorial.
 
 - **Fixed Editorial Navbar:** Thanh điều hướng cố định chuyển mượt từ trong suốt trên hero sang nền Linen Cream (`#fff4ec`) khi cuộn, tích hợp thanh tìm kiếm trực tiếp sản phẩm & công thức, modal Account và pill `Cart [N]`.
 - **Full-Viewport Cooking Video Hero (`#top`):** Khung hình đầu tiên chiếm trọn `100svh` gồm video nấu ăn lặp mượt (`public/videos/hero-cooking.mp4`), nút Play/Pause, CTA `SHOP NOW` và thanh **Harvest Ticker Strip** (`Alentejo, Portugal · October – January`).
@@ -33,7 +33,7 @@
 
 ---
 
-## Hệ thống nhận diện & Design Tokens (`DESIGN.md`)
+## Hệ thống nhận diện & Design Tokens
 
 | Token | Giá trị | Vai trò |
 | :--- | :--- | :--- |
@@ -66,8 +66,7 @@ SOLIA/
 │   ├── App.tsx               # Lắp ráp toàn bộ section & quản lý state
 │   └── index.css             # Tailwind v4 @theme & CSS custom properties từ DESIGN.md
 ├── tests/
-│   └── sanity.test.mjs       # Test tự động giỏ hàng, media assets & quy tắc DESIGN.md
-├── DESIGN.md                 # Tài liệu quy chuẩn thiết kế gốc
+│   └── sanity.test.mjs       # Test tự động giỏ hàng, media assets & quy tắc giao diện
 ├── index.html                # Entry HTML + Google Fonts
 ├── package.json              # Package solia-olive-oil
 └── vite.config.ts            # Cấu hình Vite (`base: './'` tương thích GitHub Pages)

@@ -173,7 +173,6 @@ test('i18n en and vi translation tables have identical keys, non-empty values, m
 
 test('all media assets exist in public/ and use relative ./ paths (GitHub Pages compatible)', () => {
   for (const requiredAsset of [
-    'DESIGN.md',
     'public/favicon.svg',
     'public/videos/hero-cooking.mp4',
   ]) {
