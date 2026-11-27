@@ -7,16 +7,18 @@ interface WaysToGrazaSectionProps {
   onOpenRecipe: (recipe: CookingVerb) => void;
 }
 
-// Organic staggered positions & sizes for the 7 cooking verbs
-const VERB_STYLES: Record<string, { size: string; rotate: string; offset: string }> = {
-  sear: { size: 'text-[48px] sm:text-[64px]', rotate: '-rotate-2', offset: 'ml-1 sm:ml-6' },
-  fry: { size: 'text-[46px] sm:text-[58px]', rotate: 'rotate-2', offset: 'mt-4 sm:mt-8' },
-  grill: { size: 'text-[50px] sm:text-[68px]', rotate: '-rotate-1', offset: 'ml-2 sm:ml-14' },
-  roast: { size: 'text-[46px] sm:text-[60px]', rotate: 'rotate-1', offset: 'mt-2 sm:mt-6' },
-  bake: { size: 'text-[48px] sm:text-[64px]', rotate: '-rotate-2', offset: 'ml-1 sm:ml-4' },
-  garnish: { size: 'text-[46px] sm:text-[56px]', rotate: 'rotate-1', offset: 'mt-3 sm:mt-6' },
-  knead: { size: 'text-[48px] sm:text-[62px]', rotate: '-rotate-1', offset: 'ml-2 sm:ml-14' },
-};
+const LEFT_COLUMN_VERBS = [
+  { id: 'sear', rotate: '-rotate-[5deg]', offset: 'ml-6 sm:ml-10' },
+  { id: 'grill', rotate: 'rotate-[7deg]', offset: 'ml-0 sm:ml-2' },
+  { id: 'bake', rotate: '-rotate-[6deg]', offset: 'ml-8 sm:ml-14' },
+];
+
+const RIGHT_COLUMN_VERBS = [
+  { id: 'fry', rotate: 'rotate-[4deg]', offset: 'ml-10 sm:ml-16' },
+  { id: 'roast', rotate: 'rotate-[8deg]', offset: 'ml-0 sm:ml-2' },
+  { id: 'garnish', rotate: '-rotate-[5deg]', offset: 'ml-8 sm:ml-14' },
+  { id: 'knead', rotate: 'rotate-[7deg]', offset: 'ml-2 sm:ml-6' },
+];
 
 const MARQUEE_CHUNKS = Array.from({ length: 10 }, (_, idx) => idx);
 
@@ -25,25 +27,49 @@ export default function WaysToGrazaSection({ onOpenRecipe }: WaysToGrazaSectionP
   const [activeId, setActiveId] = useState<string>(COOKING_VERBS[0].id);
   const activeVerb = COOKING_VERBS.find((item) => item.id === activeId) ?? COOKING_VERBS[0];
 
+  const renderVerbButton = (cfg: { id: string; rotate: string; offset: string }) => {
+    const isActive = cfg.id === activeVerb.id;
+    return (
+      <div key={cfg.id} className={`flex ${cfg.offset}`}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={isActive}
+          onClick={() => setActiveId(cfg.id)}
+          className={`relative inline-flex items-center justify-center px-9 py-3.5 font-editorial-display text-[48px] sm:text-[60px] lg:text-[66px] leading-[0.9] tracking-[-0.025em] text-[#3c422e] transition-transform hover:scale-105 cursor-pointer ${cfg.rotate}`}
+        >
+          <span className="relative z-10">{t(`ways.verb.${cfg.id}`)}</span>
+          {isActive && (
+            <HandDrawnOvalSvg className="absolute -inset-x-3 -inset-y-1 w-[calc(100%+24px)] h-[calc(100%+8px)] text-[#3c422e] pointer-events-none" />
+          )}
+        </button>
+      </div>
+    );
+  };
+
   return (
     <section
       id="glog"
-      className="w-full scroll-mt-[72px] overflow-x-clip bg-[#9eef80] text-[#3c422e]"
+      className="w-full scroll-mt-[72px] overflow-x-clip bg-[#d1e030] text-[#3c422e] lg:min-h-[calc(100svh-72px)] flex flex-col justify-between"
     >
       {/* Anchor alias so footer #recipes links land here smoothly */}
       <div id="recipes" className="scroll-mt-[72px]" />
 
-      {/* Top Running Marquee */}
-      <div className="w-full border-y border-[#3c422e] py-3 overflow-hidden" aria-hidden="true">
+      {/* Top Running Typewriter Marquee (clean floating row, no borders or stars) */}
+      <div
+        className="w-full pt-6 pb-3 overflow-hidden"
+        style={{ fontFamily: 'var(--font-typewriter-mono)' }}
+        aria-hidden="true"
+      >
         <div className="graza-marquee-track">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center shrink-0">
               {MARQUEE_CHUNKS.map((chunk) => (
                 <span
                   key={`${dup}-${chunk}`}
-                  className="graza-badge text-[13px] tracking-[0.16em] px-6 whitespace-nowrap"
+                  className="text-[13px] md:text-[14px] uppercase tracking-[0.1em] px-8 md:px-14 whitespace-nowrap text-[#3c422e]"
                 >
-                  {t('ways.marquee')} <span className="ml-6">✦</span>
+                  {t('ways.marquee')}
                 </span>
               ))}
             </div>
@@ -52,80 +78,86 @@ export default function WaysToGrazaSection({ onOpenRecipe }: WaysToGrazaSectionP
       </div>
 
       {/* 50/50 Split Content */}
-      <div className="px-[24px] md:px-[48px] py-[60px] md:py-[80px] grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        {/* Left Column: Scattered Cooking Verb Cluster */}
-        <div data-reveal="" className="flex flex-col items-center lg:items-start">
-          <div
-            role="tablist"
-            aria-label={t('ways.chooseMethod')}
-            className="w-full max-w-[520px] grid grid-cols-2 gap-x-6 gap-y-4 items-center"
-          >
-            {COOKING_VERBS.map((item) => {
-              const isActive = item.id === activeVerb.id;
-              const style = VERB_STYLES[item.id] ?? {
-                size: 'text-[52px]',
-                rotate: 'rotate-0',
-                offset: '',
-              };
-              return (
-                <div key={item.id} className={`flex ${style.offset}`}>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveId(item.id)}
-                    className={`relative inline-flex items-center justify-center px-6 py-2.5 font-editorial-display leading-[0.95] tracking-[-0.025em] text-[#3c422e] transition-transform hover:scale-105 cursor-pointer ${style.size} ${style.rotate}`}
-                  >
-                    <span className="relative z-10">{t(`ways.verb.${item.id}`)}</span>
-                    {isActive && (
-                      <HandDrawnOvalSvg className="absolute inset-0 w-full h-full text-[#3c422e] pointer-events-none" />
-                    )}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-10">
-            <button
-              type="button"
-              onClick={() => onOpenRecipe(activeVerb)}
-              className="rounded-[10px] border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] px-7 py-3.5 text-[15px] font-medium hover:bg-[#3c422e] hover:text-[#fff4ec] transition-colors cursor-pointer"
+      <div className="flex-1 flex items-center px-[24px] md:px-[48px] pt-[24px] pb-[56px] md:pb-[72px]">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
+          {/* Left Column: Scattered 2-Column Cooking Verb Cluster + Retro Pill Button */}
+          <div data-reveal="" className="flex flex-col items-center">
+            <div
+              role="tablist"
+              aria-label={t('ways.chooseMethod')}
+              className="w-full max-w-[540px] grid grid-cols-2 gap-x-4 sm:gap-x-8 items-start"
             >
-              {t('ways.moreRecipes')}
-            </button>
-          </div>
-        </div>
+              {/* Left 3-verb stack: Sear, Grill, Bake */}
+              <div className="flex flex-col gap-5 sm:gap-7 pt-2">
+                {LEFT_COLUMN_VERBS.map(renderVerbButton)}
+              </div>
 
-        {/* Right Column: Inline Recipe Card (Floats on Squeeze Bottle Green, No Box/Border) */}
-        <div data-reveal="" className="w-full max-w-[600px] mx-auto lg:mx-0 lg:ml-auto">
-          <div className="overflow-hidden rounded-[20px] bg-[#f6e6d9]">
-            <img
-              key={activeVerb.id}
-              src={activeVerb.image}
-              alt={activeVerb.imageAlt}
-              className="aspect-[4/3] w-full object-cover"
-            />
-          </div>
-
-          <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p className="text-[15px] md:text-[16px] text-[#3c422e]">
-                {t('ways.recipePrefix')}{' '}
-                <span className="font-medium">{t(`ways.title.${activeVerb.id}`)}</span>
-              </p>
-              <p className="text-[13px] text-[#3c422e]/80 mt-0.5">
-                {activeVerb.prepTime} · {t('ways.bestWith', { oil: activeVerb.recommendedOil })}
-              </p>
+              {/* Right 4-verb stack: Fry, Roast, Garnish, Knead */}
+              <div className="flex flex-col gap-4 sm:gap-6">
+                {RIGHT_COLUMN_VERBS.map(renderVerbButton)}
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onOpenRecipe(activeVerb)}
-              className="self-start sm:self-auto shrink-0 text-[15px] font-medium underline underline-offset-4 text-[#3c422e] hover:opacity-70 transition-opacity cursor-pointer"
+            {/* Retro Pill CTA with micro-checkerboard offset plate */}
+            <div className="mt-10 md:mt-12 pb-1 pr-1">
+              <div className="relative inline-block">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 translate-x-[4px] translate-y-[4px] rounded-full border border-[#3c422e]"
+                  style={{
+                    backgroundImage:
+                      'repeating-conic-gradient(#3c422e 0% 25%, #fff4ec 0% 50%)',
+                    backgroundSize: '4px 4px',
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => onOpenRecipe(activeVerb)}
+                  style={{ fontFamily: 'var(--font-typewriter-mono)' }}
+                  className="relative z-10 rounded-full border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] px-8 py-2.5 text-[13px] md:text-[14px] leading-none hover:translate-x-[2px] hover:translate-y-[2px] transition-transform cursor-pointer"
+                >
+                  {t('ways.moreRecipes')}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Inline Recipe Photo + Left-Aligned Typewriter Caption */}
+          <div data-reveal="" className="w-full max-w-[620px] mx-auto lg:mx-0 lg:ml-auto">
+            <div className="overflow-hidden rounded-[20px] bg-[#f6e6d9]">
+              <img
+                key={activeVerb.id}
+                src={activeVerb.image}
+                alt={activeVerb.imageAlt}
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+
+            <div
+              className="mt-4 flex flex-col items-start gap-2"
+              style={{ fontFamily: 'var(--font-typewriter-mono)' }}
             >
-              {t('ways.makeThisDish')}
-            </button>
+              <p className="text-[13px] md:text-[14px] text-[#3c422e]">
+                {t('ways.recipePrefix')} {t(`ways.title.${activeVerb.id}`)}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => onOpenRecipe(activeVerb)}
+                className="inline-flex items-center gap-2 text-[12px] md:text-[13px] uppercase tracking-[0.06em] text-[#3c422e] border-b border-dashed border-[#3c422e] pb-0.5 hover:opacity-70 transition-opacity cursor-pointer"
+              >
+                <span>{t('ways.makeThisDish').replace(/\s*→\s*$/, '')}</span>
+                <svg viewBox="0 0 18 10" fill="none" className="w-3.5 h-auto" aria-hidden="true">
+                  <path
+                    d="M1 5H15M15 5L10.5 2L11.8 5L10.5 8L15 5Z"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    fill="currentColor"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>

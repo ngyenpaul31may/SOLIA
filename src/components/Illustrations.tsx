@@ -433,182 +433,225 @@ export function HappyOlivesIllustration({
 }
 
 /**
- * Full-bleed-left sweeping olive branch holding a giant solid Olive Ink olive with a
- * backward-cap character lounging casually underneath chunky bubble-outlined "FUN FACT" lettering.
+ * Hand-inked felt-pen illustration: sweeping tapered olive branch bleeding from the left edge,
+ * giant solid Olive Ink olive, lounging cap-wearing character, and hand-lettered bubble "FUN FACT".
  */
 export function FunFactLoungerIllustration({
-  className = 'w-full max-w-[540px] h-auto',
+  className = 'w-full max-w-[560px] h-auto',
   ...props
 }: IllustrationProps) {
   return (
     <svg
-      viewBox="0 0 560 400"
+      viewBox="0 0 600 410"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Fun Fact illustration of a character lounging on a giant olive"
+      aria-label="Hand-drawn Fun Fact illustration of a character lounging on a giant olive"
       className={className}
       {...props}
     >
       <defs>
-        <path id="fun-fact-bubble-arc" d="M 190 144 Q 326 68 456 144" />
+        {/* Subtle organic ink-pen edge displacement so strokes feel hand-drawn on paper */}
+        <filter id="fun-fact-ink" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.045"
+            numOctaves="2"
+            seed="7"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="2.1"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
       </defs>
 
-      {/* Chunky hand-drawn bubble outlined arched "FUN FACT" */}
-      <text
-        fontSize="60"
-        fontWeight="900"
-        letterSpacing="0.04em"
-        fontFamily="var(--font-apercu, sans-serif)"
-        fill="#fff4ec"
-        stroke="currentColor"
-        strokeWidth="11"
-        strokeLinejoin="round"
-        paintOrder="stroke fill"
-      >
-        <textPath href="#fun-fact-bubble-arc" startOffset="50%" textAnchor="middle">
-          FUN FACT
-        </textPath>
-      </text>
+      <g filter="url(#fun-fact-ink)">
+        {/* Hand-lettered organic bubble "FUN FACT" paths (no computer font) */}
+        <g
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="5.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {/* F */}
+          <path d="M240 62C251 54 266 49 276 52C281 54 282 63 275 66C267 69 258 72 252 77L255 86C262 81 271 78 278 81C283 84 282 92 275 95C268 97 262 100 258 103L265 123C267 129 260 135 253 132C248 130 245 119 241 104C236 86 232 69 240 62Z" />
 
-      {/* Four solid Olive Ink leaves sprouting along the sweeping branch */}
-      {/* Upper-left long horizontal leaf */}
-      <path
-        d="M98 168C140 145 204 152 240 176C202 192 146 192 98 168Z"
-        fill="currentColor"
-      />
-      {/* Upright leaf tucked behind the left shoulder of the olive */}
-      <path
-        d="M236 244C244 205 268 178 292 172C292 204 276 232 252 250L236 244Z"
-        fill="currentColor"
-      />
-      {/* Lower-left drooping leaf */}
-      <path
-        d="M126 218C104 260 112 314 134 344C152 314 156 266 138 220L126 218Z"
-        fill="currentColor"
-      />
-      {/* Lower-mid drooping leaf curving toward the olive */}
-      <path
-        d="M192 254C194 300 220 344 252 360C258 326 244 284 214 256L192 254Z"
-        fill="currentColor"
-      />
+          {/* U */}
+          <path d="M286 48C292 45 299 49 300 57C302 72 303 86 307 90C312 94 318 89 319 77C320 65 318 52 320 44C322 38 331 38 333 46C336 62 337 83 331 96C324 109 306 113 296 102C287 92 284 70 283 55C283 51 284 49 286 48Z" />
 
-      {/* Thick sweeping cream-filled olive branch bleeding cleanly from the far-left edge */}
-      <path
-        d="M-12 96C62 128 118 176 154 220C188 260 226 274 276 268"
-        stroke="currentColor"
-        strokeWidth="22"
-        strokeLinecap="round"
-      />
-      <path
-        d="M-12 96C62 128 118 176 154 220C188 260 226 274 276 268"
-        stroke="#fff4ec"
-        strokeWidth="12"
-        strokeLinecap="round"
-      />
+          {/* N */}
+          <path d="M342 36C348 33 356 38 361 48C365 55 369 63 372 68C372 56 373 42 375 34C377 27 387 28 388 37C390 54 387 79 384 91C382 98 372 99 367 91C362 83 357 73 354 67C354 78 355 89 354 96C353 102 343 103 341 95C339 78 337 42 342 36Z" />
 
-      {/* Giant plump solid Olive Ink olive */}
-      <path
-        d="M324 218C272 220 248 256 254 304C260 352 296 382 346 378C398 374 432 338 426 286C420 238 380 216 324 218Z"
-        fill="currentColor"
-      />
-      {/* Bold curved cream specular highlight on right cheek of the giant olive */}
-      <path
-        d="M398 274C408 290 409 306 404 318"
-        stroke="#fff4ec"
-        strokeWidth="6.5"
-        strokeLinecap="round"
-      />
+          {/* F */}
+          <path d="M412 31C424 29 441 31 449 35C454 38 453 47 445 48C436 49 428 49 423 51L422 61C431 60 441 61 446 65C450 69 447 77 440 77C432 77 426 77 421 78L418 98C416 105 406 105 405 97C404 82 406 38 412 31Z" />
 
-      {/* Chilled-out cartoon character lounging on top of the giant olive */}
-      {/* Back leg stretched out right + sneaker */}
-      <path
-        d="M352 232L398 242L408 232C412 228 418 232 415 238L401 256L346 244"
-        fill="#fff4ec"
-        stroke="currentColor"
-        strokeWidth="4.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+          {/* A */}
+          <path
+            fillRule="evenodd"
+            clipRule="evenodd"
+            d="M466 36C473 33 482 37 485 48C490 67 492 94 490 107C489 114 479 115 476 108L474 96L461 95L457 106C454 113 444 110 445 102C448 84 456 42 466 36ZM465 81L473 82L471 58L465 81Z"
+          />
 
-      {/* Torso / t-shirt leaning slightly back */}
-      <path
-        d="M306 184L336 186L346 228L314 230L306 184Z"
-        fill="#fff4ec"
-        stroke="currentColor"
-        strokeWidth="4.8"
-        strokeLinejoin="round"
-      />
+          {/* C */}
+          <path d="M532 51C521 44 507 52 501 70C494 89 496 112 508 118C519 123 531 113 534 100C536 93 526 89 522 96C519 102 515 104 512 102C509 100 509 86 514 75C518 65 524 61 528 65C532 69 540 67 540 59C539 55 536 53 532 51Z" />
 
-      {/* Left arm propping weight back on top of the olive */}
-      <path
-        d="M309 190L292 216L278 220C273 221 273 229 280 230H300L314 206"
-        fill="#fff4ec"
-        stroke="currentColor"
-        strokeWidth="4.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+          {/* T */}
+          <path d="M549 58C563 59 580 62 588 67C593 70 591 81 583 81C577 81 573 80 569 79L555 123C552 130 541 126 543 118L555 77C550 76 545 75 542 72C539 67 542 57 549 58Z" />
+        </g>
 
-      {/* Bent front knee & leg + sneaker resting on olive */}
-      <path
-        d="M316 226L354 208C364 203 374 209 376 220L381 244L395 252C399 255 396 263 390 263H370L361 232L326 244C316 244 312 234 316 226Z"
-        fill="#fff4ec"
-        stroke="currentColor"
-        strokeWidth="4.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+        {/* Four hand-drawn solid Olive Ink leaves sprouting organically along the branch */}
+        {/* Upper-left broad horizontal leaf */}
+        <path
+          d="M118 122C162 104 234 114 278 148C234 166 168 164 118 122Z"
+          fill="currentColor"
+        />
+        {/* Upright leaf rising behind the olive's left shoulder */}
+        <path
+          d="M276 238C280 194 306 154 338 140C336 178 320 218 294 244L276 238Z"
+          fill="currentColor"
+        />
+        {/* Lower-left drooping leaf */}
+        <path
+          d="M158 198C136 244 138 308 164 338C184 306 188 248 168 200L158 198Z"
+          fill="currentColor"
+        />
+        {/* Lower-mid drooping leaf curving down-right */}
+        <path
+          d="M234 248C226 296 254 352 296 368C304 330 286 278 250 248L234 248Z"
+          fill="currentColor"
+        />
 
-      {/* Right arm draped casually over bent knee */}
-      <path
-        d="M332 188L374 200C382 203 386 211 380 216C374 220 366 215 362 210L334 202"
-        fill="#fff4ec"
-        stroke="currentColor"
-        strokeWidth="4.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+        {/* Tapered hand-inked hollow cream branch bleeding cleanly from the far-left edge */}
+        <path
+          d="M-8 38C64 68 118 110 162 162C202 208 246 234 316 234L314 256C236 258 186 226 144 176C102 126 52 88 -10 62Z"
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="5.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
 
-      {/* Head with backward baseball cap & cool sunglasses */}
-      <circle
-        cx="326"
-        cy="168"
-        r="16"
-        fill="#fff4ec"
-        stroke="currentColor"
-        strokeWidth="4.8"
-      />
-      {/* Backward cap dome & rear brim */}
-      <path
-        d="M311 164C311 148 339 148 340 163H311Z"
-        fill="#fff4ec"
-        stroke="currentColor"
-        strokeWidth="4.6"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M312 162L299 167C296 168 297 173 302 173L313 170"
-        fill="#fff4ec"
-        stroke="currentColor"
-        strokeWidth="4.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Sunglasses lens + little cheek nose */}
-      <circle cx="332" cy="168" r="4.2" fill="currentColor" />
-      <path d="M322 167H338" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
+        {/* Giant plump solid Olive Ink olive */}
+        <path
+          d="M376 200C316 200 288 238 296 294C304 348 348 384 404 378C464 372 500 330 492 272C484 222 438 198 376 200Z"
+          fill="currentColor"
+        />
+        {/* Small cream highlight oval on top-left of olive under propped arm */}
+        <path
+          d="M336 223C346 219 356 220 361 223C354 227 342 228 336 223Z"
+          fill="#fff4ec"
+        />
+        {/* Bold curved cream specular highlight on right cheek of giant olive */}
+        <path
+          d="M466 256C477 274 479 292 475 304"
+          stroke="#fff4ec"
+          strokeWidth="8"
+          strokeLinecap="round"
+        />
+
+        {/* Hand-drawn cartoon character lounging casually on top of the giant olive */}
+        {/* Back leg stretched right + upturned sneaker */}
+        <path
+          d="M412 208L460 222L472 208C476 204 483 208 480 214L464 236L408 222"
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {/* Right arm draped casually over bent knee with finger notches */}
+        <path
+          d="M392 158L442 172C450 175 452 186 444 191C438 194 431 190 427 185L390 174"
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M442 180L445 188" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
+        <path d="M435 182L438 190" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
+
+        {/* Short-sleeve t-shirt torso leaning back slightly */}
+        <path
+          d="M362 152C374 148 390 150 400 158L394 176L388 174L394 202L364 212L356 178L350 174L362 152Z"
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
+
+        {/* Left arm emerging from sleeve and propping palm/fingers on top of the olive */}
+        <path
+          d="M352 170L340 194L329 196C323 197 322 207 329 210H348L362 180"
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M326 201H336" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+        <path d="M326 206H335" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+
+        {/* Bent front knee & leg + sneaker resting cleanly on olive */}
+        <path
+          d="M366 208L410 184C420 178 432 184 435 196L440 226L454 234C459 238 456 246 448 246H426L418 210L382 226C372 228 364 218 366 208Z"
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Ankle cuff line */}
+        <path d="M424 227L439 224" stroke="currentColor" strokeWidth="4.2" strokeLinecap="round" />
+
+        {/* Head with round side nose, backward cap & cool sunglasses */}
+        <path
+          d="M370 130C370 118 396 118 398 130C405 131 407 139 400 142C397 151 388 156 379 154C370 152 366 142 370 130Z"
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
+        {/* Backward baseball cap dome & rear brim */}
+        <path
+          d="M367 130C366 110 398 108 399 128L367 130Z"
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M367 128L353 135C350 137 352 142 357 142L369 138"
+          fill="#fff4ec"
+          stroke="currentColor"
+          strokeWidth="4.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Sunglasses lens with little cream glint & dark hair tuft */}
+        <circle cx="388" cy="135" r="5.5" fill="currentColor" />
+        <circle cx="386.5" cy="133.5" r="1.8" fill="#fff4ec" />
+        <path d="M375 134H396" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+        <path d="M375 130L376 138" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }
 
 /**
- * Thin 1px-1.5px Olive Ink hand-drawn organic oval ring to circle the selected cooking verb.
+ * Thin 1.5px Olive Ink dashed organic oval ring circling the active cooking verb.
  */
 export function HandDrawnOvalSvg({ className = 'w-full h-full', ...props }: IllustrationProps) {
   return (
     <svg
-      viewBox="0 0 220 110"
+      viewBox="0 0 240 112"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       preserveAspectRatio="none"
@@ -616,10 +659,15 @@ export function HandDrawnOvalSvg({ className = 'w-full h-full', ...props }: Illu
       className={className}
       {...props}
     >
-      <path
-        d="M28 24C64 6 154 4 192 26C218 41 218 73 186 90C148 110 56 108 22 86C-2 70 4 36 44 18"
+      <ellipse
+        cx="120"
+        cy="56"
+        rx="112"
+        ry="48"
+        transform="rotate(-3 120 56)"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.5"
+        strokeDasharray="3 3.5"
         strokeLinecap="round"
         vectorEffect="non-scaling-stroke"
       />
