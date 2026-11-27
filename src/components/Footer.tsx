@@ -39,23 +39,27 @@ export default function Footer() {
   return (
     <footer
       id="footer"
-      className="w-full bg-[#fff4ec] text-[#3c422e] border-t border-dashed border-[#3c422e]/60"
+      className="w-full bg-[#fff4ec] text-[#3c422e]"
+      style={{ fontFamily: 'var(--font-typewriter-mono)' }}
     >
+      {/* Inset Top Dashed Hairline Divider */}
+      <div className="mx-[24px] md:mx-[56px] border-t border-dashed border-[#3c422e]/65" />
+
       <div
         data-reveal=""
-        className="px-[24px] md:px-[48px] pt-[56px] pb-[48px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10"
+        className="px-[24px] md:px-[56px] pt-[32px] pb-[48px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-0"
       >
         {/* Left Editorial Newsletter Column */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-12">
-          <p className="text-[16px] md:text-[18px] leading-[1.45] max-w-[340px] text-[#3c422e]">
+        <div className="lg:col-span-6 lg:pr-12 flex flex-col justify-between gap-14">
+          <p className="text-[14px] md:text-[15px] leading-[1.6] max-w-[330px] text-[#3c422e]">
             {t('footer.blurb')}
           </p>
 
-          <div className="max-w-[420px]">
+          <div className="max-w-[400px]">
             {status === 'subscribed' ? (
               <div
                 role="status"
-                className="rounded-[10px] border border-[#3c422e] bg-[#f6e6d9] px-5 py-4 text-[15px] text-[#3c422e]"
+                className="rounded-[10px] border border-[#3c422e] bg-[#f6e6d9] px-5 py-3.5 text-[13px] text-[#3c422e]"
               >
                 {t('footer.subscribed')}
               </div>
@@ -64,7 +68,7 @@ export default function Footer() {
                 <label htmlFor="newsletter-email" className="sr-only">
                   {t('footer.emailLabel')}
                 </label>
-                <div className="flex flex-col sm:flex-row gap-2.5">
+                <div className="flex items-center rounded-[10px] border border-[#3c422e] bg-[#fff4ec] pl-4 pr-2 py-1.5 gap-2">
                   <input
                     id="newsletter-email"
                     type="email"
@@ -75,20 +79,20 @@ export default function Footer() {
                     }}
                     placeholder={t('footer.emailPlaceholder')}
                     aria-invalid={status === 'error'}
-                    className="flex-1 rounded-[10px] border border-[#3c422e] bg-[#fff4ec] px-4 py-3 text-[15px] text-[#3c422e] placeholder:text-[#3c422e]/55"
+                    className="flex-1 min-w-0 bg-transparent py-1.5 text-[13px] text-[#3c422e] placeholder:text-[#3c422e]/55 focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2.5 rounded-[10px] border border-[#3c422e] bg-[#fff4ec] px-5 py-3 text-[13px] font-medium uppercase tracking-[0.1em] hover:bg-[#f6e6d9] transition-colors cursor-pointer"
+                    className="shrink-0 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[#3c422e] hover:opacity-75 transition-opacity cursor-pointer"
                   >
                     <span>{t('footer.submit')}</span>
-                    <span className="w-6 h-6 rounded-full border border-[#3c422e] bg-[#d1e030] inline-flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-full border border-[#3c422e] bg-[#9eef80] inline-flex items-center justify-center">
                       <ArrowRight className="w-3.5 h-3.5 text-[#3c422e]" />
                     </span>
                   </button>
                 </div>
                 {status === 'error' && (
-                  <p role="alert" className="mt-2 text-[13px] text-[#3c422e]">
+                  <p role="alert" className="mt-2 text-[12px] text-[#3c422e]">
                     {t('footer.invalidEmail')}
                   </p>
                 )}
@@ -97,11 +101,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Right 3 Link Columns */}
-        <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+        {/* Right 3 Link Columns Separated by Vertical Dashed Hairline */}
+        <div className="lg:col-span-6 lg:border-l lg:border-dashed lg:border-[#3c422e]/65 lg:pl-12 grid grid-cols-2 sm:grid-cols-3 gap-8">
           {FOOTER_LINKS.map((column) => (
             <div key={column.heading}>
-              <h2 className="graza-badge text-[12px] tracking-[0.12em] mb-4">
+              <h2 className="text-[13px] md:text-[14px] font-bold tracking-[0.02em] mb-4 text-[#3c422e]">
                 {HEADING_I18N[column.heading] ? t(HEADING_I18N[column.heading]) : column.heading}
               </h2>
               <ul className="space-y-2.5">
@@ -114,7 +118,7 @@ export default function Footer() {
                         href={link.href}
                         target={isExternal ? '_blank' : undefined}
                         rel={isExternal ? 'noreferrer' : undefined}
-                        className="text-[15px] leading-snug text-[#3c422e] hover:underline underline-offset-4"
+                        className="text-[13px] leading-snug text-[#3c422e] hover:underline underline-offset-4"
                       >
                         {label}
                       </a>
@@ -128,7 +132,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal Hairline Bar */}
-      <div className="border-t border-[#3c422e] px-[24px] md:px-[48px] py-5 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#3c422e]/85">
+      <div className="mx-[24px] md:mx-[56px] border-t border-dashed border-[#3c422e]/50 py-5 flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#3c422e]/85">
         <div className="flex flex-wrap items-center gap-4">
           <a href="#footer" className="hover:underline underline-offset-4">
             {t('footer.privacy')}

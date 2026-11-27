@@ -7,7 +7,7 @@ export default function OliveGroveSection() {
     <section
       id="story"
       aria-label={t('grove.sectionAria')}
-      className="relative w-full scroll-mt-[72px] min-h-[540px] md:min-h-[640px] overflow-hidden bg-[#3c422e] border-t border-[#3c422e]"
+      className="relative w-full scroll-mt-[72px] min-h-[520px] md:min-h-[600px] overflow-hidden bg-[#3c422e]"
     >
       {/* Full-Bleed Edge-to-Edge Photograph (Zero Radius) */}
       <img
@@ -16,49 +16,75 @@ export default function OliveGroveSection() {
         className="absolute inset-0 w-full h-full object-cover"
       />
 
-      {/* Subtle Olive Ink Scrim */}
+      {/* Light Warm Olive Ink Scrim preserving bright sunlit olives */}
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(to right, rgba(60,66,46,0.68) 0%, rgba(60,66,46,0.28) 55%, rgba(60,66,46,0.12) 100%)',
+            'linear-gradient(to top, rgba(60,66,46,0.48) 0%, rgba(60,66,46,0.14) 55%, rgba(60,66,46,0.18) 100%)',
         }}
       />
 
       {/* Foreground Layout */}
-      <div className="relative z-10 min-h-[540px] md:min-h-[640px] px-[24px] md:px-[48px] py-[40px] md:py-[56px] flex flex-col justify-between gap-10">
-        {/* Top-Right Floating Harvest Card */}
+      <div className="relative z-10 min-h-[520px] md:min-h-[600px] px-[24px] md:px-[56px] py-[32px] md:py-[44px] flex flex-col justify-between gap-10">
+        {/* Top-Right Translucent Frosted Harvest Card */}
         <div
           data-reveal=""
-          className="self-end w-[220px] sm:w-[236px] rounded-[20px] border border-[#3c422e] bg-[#fff4ec]/95 text-[#3c422e] p-3.5"
+          style={{ fontFamily: 'var(--font-typewriter-mono)' }}
+          className="self-end w-[216px] sm:w-[232px] rounded-[18px] border border-[#fff4ec]/80 bg-[#3c422e]/25 backdrop-blur-md text-[#fff4ec] p-3.5 text-center"
         >
-          <p className="graza-badge text-[10px] tracking-[0.12em] mb-2.5">{t('grove.badge')}</p>
-          <div className="overflow-hidden rounded-[12px] bg-[#f6e6d9]">
+          <p className="inline-flex items-center justify-center gap-1.5 text-[9.5px] uppercase tracking-[0.09em] text-[#fff4ec] mb-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#fff4ec] shrink-0" aria-hidden="true" />
+            <span>{t('grove.badge')}</span>
+          </p>
+
+          <div className="overflow-hidden rounded-[14px] bg-[#f6e6d9]/30">
             <img
               src="./images/harvest-hands.jpg"
               alt="Freshly harvested green Picual olives cradled in hands"
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-square w-full object-cover"
             />
           </div>
-          <p className="mt-2.5 text-[14px] font-medium leading-snug text-[#3c422e]">
+
+          <p className="mt-3 text-[13px] md:text-[14px] leading-snug text-[#fff4ec]">
             {t('grove.origin')}
           </p>
-          <p className="mt-0.5 text-[12px] leading-snug text-[#3c422e]/80">{t('grove.season')}</p>
+
+          <div className="my-2.5 border-t border-dashed border-[#fff4ec]/70" />
+
+          <p className="text-[11.5px] leading-[1.45] text-[#fff4ec]/95">
+            {t('hero.harvestSeason').replace(/:\s*$/, '')}
+            <br />
+            {t('hero.seasonDates')}
+          </p>
         </div>
 
-        {/* Bottom-Left Editorial Headline & CTA */}
-        <div data-reveal="" className="max-w-[640px]">
-          <h2 className="font-editorial-display text-[#fff4ec] text-[50px] sm:text-[64px] md:text-[78px] leading-[0.95] tracking-[-0.03em]">
+        {/* Bottom-Left Editorial Headline & Retro EVOO Pill CTA */}
+        <div data-reveal="" className="max-w-[660px]">
+          <h2 className="font-editorial-display text-[#fff4ec] text-[48px] sm:text-[62px] md:text-[74px] leading-[0.94] tracking-[-0.03em]">
             {t('grove.headline')}
           </h2>
-          <div className="mt-7">
-            <a
-              href="#about"
-              className="inline-flex items-center justify-center rounded-[10px] border border-[#3c422e] bg-[#fff4ec] text-[#3c422e] px-8 py-3.5 text-[15px] font-medium hover:bg-[#d1e030] transition-colors"
-            >
-              {t('grove.cta')}
-            </a>
+
+          <div className="mt-6 pb-1 pr-1">
+            <div className="relative inline-block w-full sm:w-[320px]">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-[4px] translate-y-[4px] rounded-full border border-[#3c422e]"
+                style={{
+                  backgroundImage:
+                    'repeating-conic-gradient(#3c422e 0% 25%, #fff4ec 0% 50%)',
+                  backgroundSize: '4px 4px',
+                }}
+              />
+              <a
+                href="#about"
+                style={{ fontFamily: 'var(--font-typewriter-mono)' }}
+                className="relative z-10 w-full inline-flex items-center justify-center rounded-full border border-[#3c422e] bg-[#d1e030] text-[#3c422e] px-8 py-2.5 text-[13px] leading-none hover:translate-x-[2px] hover:translate-y-[2px] transition-transform"
+              >
+                {t('grove.cta')}
+              </a>
+            </div>
           </div>
         </div>
       </div>
