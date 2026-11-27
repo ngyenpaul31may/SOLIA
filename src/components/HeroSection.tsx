@@ -48,42 +48,6 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-
-      {/* Harvest Ticker Strip */}
-      <div className="shrink-0 w-full bg-[#fff4ec] border-y border-[#3c422e] px-[24px] md:px-[48px] py-3.5">
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[13px] md:text-[14px] text-[#3c422e]">
-          <span className="inline-flex items-center gap-2">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="w-4 h-4 text-[#3c422e] shrink-0"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 19C6.5 11 12.5 6 20 5C19 12.5 14 18.5 6 20L4 19Z"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M4 19L15 9"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span>
-              {t('hero.nowServing')} <strong>{t('hero.origin')}</strong>
-            </span>
-          </span>
-          <span aria-hidden="true" className="hidden sm:inline text-[#3c422e]/60">
-            /
-          </span>
-          <span>
-            {t('hero.harvestSeason')} <strong>{t('hero.seasonDates')}</strong>
-          </span>
-        </div>
-      </div>
     </section>
   );
 }
