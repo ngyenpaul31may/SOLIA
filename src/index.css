@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+:root {
+  /* Colors */
+  --color-olive-ink: #3c422e;
+  --color-linen-cream: #fff4ec;
+  --color-buttery-peach: #f6e6d9;
+  --color-squeeze-bottle-green: #9eef80;
+  --color-evoo-yellow-green: #d1e030;
+  --color-mustard-sun: #fbd535;
+
+  /* Typography — Font Families */
+  --font-gt-alpina-typewriter: 'GT Alpina Typewriter', 'IBM Plex Serif', 'Courier Prime', Georgia, serif;
+  --font-itc-garamond-condensed: 'ITC Garamond Condensed', 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-apercu: 'Apercu', 'Work Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-typewriter-mono: 'Courier Prime', 'IBM Plex Serif', ui-monospace, monospace;
+
+  /* Typography — Scale */
+  --text-caption: 12px;
+  --leading-caption: 1;
+  --tracking-caption: 0px;
+  --text-body: 16px;
+  --leading-body: 1.5;
+  --tracking-body: 0px;
+  --text-body-lg: 18px;
+  --leading-body-lg: 1.25;
+  --tracking-body-lg: 0px;
+  --text-subheading: 20px;
+  --leading-subheading: 1.2;
+  --tracking-subheading: 0px;
+  --text-heading-sm: 46px;
+  --leading-heading-sm: 1;
+  --tracking-heading-sm: -0.97px;
+  --text-heading: 72px;
+  --leading-heading: 0.9;
+  --tracking-heading: -2.16px;
+  --text-heading-lg: 102px;
+  --leading-heading-lg: 0.9;
+  --tracking-heading-lg: -3.06px;
+  --text-display: 120px;
+  --leading-display: 0.9;
+  --tracking-display: -3.72px;
+
+  /* Typography — Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-30: 30px;
+  --spacing-32: 32px;
+  --spacing-35: 35px;
+  --spacing-36: 36px;
+  --spacing-40: 40px;
+  --spacing-48: 48px;
+  --spacing-60: 60px;
+  --spacing-68: 68px;
+  --spacing-100: 100px;
+
+  /* Layout */
+  --section-gap: 64px;
+  --card-padding: 30px;
+  --element-gap: 20px;
+
+  /* Border Radius */
+  --radius-lg: 10px;
+  --radius-2xl: 20px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+
+  /* Named Radii */
+  --radius-pills: 9999px;
+  --radius-images: 20px;
+  --radius-inputs: 10px;
+  --radius-buttons: 10px;
+  --radius-nav-capsule: 32px;
+
+  /* Surfaces */
+  --surface-canvas: #fff4ec;
+  --surface-warm-card: #f6e6d9;
+  --surface-mustard-band: #fbd535;
+  --surface-green-band: #9eef80;
+  --surface-cta-surface: #d1e030;
+}
+
+@theme {
+  /* Colors */
+  --color-olive-ink: #3c422e;
+  --color-linen-cream: #fff4ec;
+  --color-buttery-peach: #f6e6d9;
+  --color-squeeze-bottle-green: #9eef80;
+  --color-evoo-yellow-green: #d1e030;
+  --color-mustard-sun: #fbd535;
+
+  /* Typography — Font Families */
+  --font-gt-alpina-typewriter: 'GT Alpina Typewriter', 'IBM Plex Serif', 'Courier Prime', Georgia, serif;
+  --font-itc-garamond-condensed: 'ITC Garamond Condensed', 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-apercu: 'Apercu', 'Work Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: 'ITC Garamond Condensed', 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'GT Alpina Typewriter', 'IBM Plex Serif', 'Courier Prime', Georgia, serif;
+  --font-badge: 'Apercu', 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono-typewriter: 'Courier Prime', 'IBM Plex Serif', ui-monospace, monospace;
+
+  /* Typography — Scale */
+  --text-caption: 12px;
+  --text-caption--line-height: 1;
+  --text-caption--letter-spacing: 0px;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: 0px;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.25;
+  --text-body-lg--letter-spacing: 0px;
+  --text-subheading: 20px;
+  --text-subheading--line-height: 1.2;
+  --text-subheading--letter-spacing: 0px;
+  --text-heading-sm: 46px;
+  --text-heading-sm--line-height: 1;
+  --text-heading-sm--letter-spacing: -0.97px;
+  --text-heading: 72px;
+  --text-heading--line-height: 0.9;
+  --text-heading--letter-spacing: -2.16px;
+  --text-heading-lg: 102px;
+  --text-heading-lg--line-height: 0.9;
+  --text-heading-lg--letter-spacing: -3.06px;
+  --text-display: 120px;
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -3.72px;
+
+  /* Border Radius */
+  --radius-pills: 9999px;
+  --radius-images: 20px;
+  --radius-inputs: 10px;
+  --radius-buttons: 10px;
+  --radius-nav-capsule: 32px;
+  --radius-lg: 10px;
+  --radius-2xl: 20px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-linen-cream);
+    color: var(--color-olive-ink);
+    font-family: var(--font-gt-alpina-typewriter);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-linen-cream);
+    color: var(--color-olive-ink);
+    font-family: var(--font-gt-alpina-typewriter);
+    overflow-x: hidden;
+  }
+
+  /* Zero-shadow discipline across the entire design system */
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-olive-ink);
+    box-shadow: none !important;
+  }
+
+  *:focus-visible {
+    outline: 1.5px solid var(--color-olive-ink);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes graza-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.graza-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: graza-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.graza-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .graza-marquee-track {
+    animation: none;
+  }
+}
+
+/* Hairline Olive Ink border utilities */
+.border-olive-hairline {
+  border: 1px solid var(--color-olive-ink);
+}
+
+.border-t-olive-hairline {
+  border-top: 1px solid var(--color-olive-ink);
+}
+
+.border-b-olive-hairline {
+  border-bottom: 1px solid var(--color-olive-ink);
+}
+
+/* Editorial display helper enforcing condensed negative tracking */
+.font-editorial-display {
+  font-family: var(--font-itc-garamond-condensed);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+/* Micro-badge helper matching Apercu 13px all-caps */
+.graza-badge {
+  font-family: var(--font-apercu);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-olive-ink);
+}

@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+node_modules/
+dist/
+ec136f77-b251-4bcd-bee2-2bd2c06ff520.mp4
